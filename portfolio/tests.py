@@ -59,3 +59,32 @@ class ContactWithoutRecaptchaTests(TestCase):
         self.assertEqual(resp.status_code, 302)
         self.assertEqual(ContactMessage.objects.count(), 1)
         self.assertNotContains(self.client.get(reverse('contact')), 'recaptcha/api.js')
+
+
+class ClientIpTests(TestCase):
+    def setUp(self):
+        from django.test import RequestFactory
+        self.rf = RequestFactory()
+
+    def _ip(self, **meta):
+        from .utils import get_client_ip
+        return get_client_ip(self.rf.get('/', **meta))
+
+    def test_x_real_ip_is_used(self):
+        self.assertEqual(self._ip(HTTP_X_REAL_IP='41.202.1.2', REMOTE_ADDR=''), '41.202.1.2')
+
+    def test_x_forwarded_for_is_ignored(self):
+        # Le premier élément de X-Forwarded-For est contrôlé par le client
+        self.assertEqual(self._ip(HTTP_X_FORWARDED_FOR='1.2.3.4', HTTP_X_REAL_IP='41.202.1.2'), '41.202.1.2')
+
+    def test_injected_value_is_rejected(self):
+        self.assertEqual(self._ip(HTTP_X_REAL_IP='AWS_SECRET=${env:X}', REMOTE_ADDR=''), '')
+
+    def test_falls_back_to_remote_addr(self):
+        self.assertEqual(self._ip(REMOTE_ADDR='127.0.0.1'), '127.0.0.1')
+
+    def test_anonymized_ip_is_still_valid(self):
+        from .middleware import _anonymize_ip
+        self.assertEqual(_anonymize_ip('41.202.33.44'), '41.202.0.0')
+        self.assertEqual(_anonymize_ip('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2::')
+        self.assertEqual(_anonymize_ip('garbage'), '')

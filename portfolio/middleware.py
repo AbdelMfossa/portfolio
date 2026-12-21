@@ -11,6 +11,7 @@ Fonctionnalités :
 - Géolocalisation via ip-api.com (sans clé API, gratuit)
 """
 import hashlib
+import ipaddress
 import threading
 import urllib.request
 import json
@@ -20,6 +21,8 @@ from urllib.parse import urlparse
 
 from django.utils import timezone
 from django.conf import settings
+
+from portfolio.utils import get_client_ip
 
 try:
     from user_agents import parse as parse_ua
@@ -73,24 +76,21 @@ def _get_ignored_prefixes() -> tuple:
 # ---------------------------------------------------------------------------
 
 def _anonymize_ip(ip: str) -> str:
-    """Masque les 2 derniers octets IPv4 ou la moitié d'une IPv6 (conformité RGPD)."""
+    """Masque les 2 derniers octets IPv4 ou la moitié d'une IPv6 (conformité RGPD).
+    Le résultat reste une IP valide (ex. 41.202.0.0, 2001:db8:1:2::)."""
     if not ip:
         return ''
-    if ':' in ip:
-        parts = ip.split(':')
-        return ':'.join(parts[:4]) + ':xxxx:xxxx:xxxx:xxxx'
-    parts = ip.split('.')
-    if len(parts) == 4:
-        return f"{parts[0]}.{parts[1]}.xxx.xxx"
-    return ip
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return ''
+    prefix = 16 if addr.version == 4 else 64
+    return str(ipaddress.ip_network(f"{addr}/{prefix}", strict=False).network_address)
 
 
 def _get_client_ip(request) -> str:
-    """Récupère l'IP réelle même derrière un proxy/Nginx (X-Forwarded-For)."""
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    if x_forwarded_for:
-        return x_forwarded_for.split(',')[0].strip()
-    return request.META.get('REMOTE_ADDR', '')
+    """IP réelle et validée du visiteur (cf. portfolio.utils.get_client_ip)."""
+    return get_client_ip(request)
 
 
 def _get_geo(ip: str) -> dict:

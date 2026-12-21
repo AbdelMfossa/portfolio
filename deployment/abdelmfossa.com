@@ -16,6 +16,8 @@ server {
 
     # Transfère tout le reste du trafic web à notre application Django via Gunicorn
     location / {
+        # proxy_params définit "X-Real-IP $remote_addr" : IP réelle du visiteur,
+        # toujours écrasée par Nginx (non falsifiable), lue par portfolio/utils.py.
         include proxy_params;
         proxy_pass http://unix:/run/gunicorn_portfolio.sock;
     }

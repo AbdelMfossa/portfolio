@@ -21,7 +21,7 @@ This dynamic website is built with **Django** and **Tailwind CSS**, designed to 
 *   **Backend:** Python 3.11, Django 5.2
 *   **Frontend:** HTML5, Tailwind CSS (via CDN), Lucide Icons
 *   **Anti-spam:** Google reCAPTCHA v2 Invisible
-*   **Database:** SQLite (Development) / Ready for PostgreSQL (Production)
+*   **Database:** MySQL 8 (via PyMySQL) — SQLite still supported with `DB_ENGINE=sqlite`
 *   **Deployment:** Gunicorn, Nginx, Systemd, Whitenoise (Static Files)
 
 ## Local Development Setup
@@ -30,6 +30,7 @@ Follow these steps to run the project locally on your machine.
 
 ### Prerequisites
 *   Python 3.11+
+*   MySQL 8.0.11+ (or set `DB_ENGINE=sqlite` to use SQLite)
 *   Git
 
 ### Installation Steps
@@ -58,29 +59,80 @@ Follow these steps to run the project locally on your machine.
     ```
     *(Ensure you set a unique path for `ADMIN_URL` and set `DEBUG=True` for local development. The reCAPTCHA keys can be left empty locally: see [Contact Form Protection](#contact-form-protection-recaptcha).)*
 
-5.  **Run database migrations:**
+5.  **Create the MySQL database and user** (values must match `DB_NAME`, `DB_USER` and `DB_PASSWORD` in your `.env`):
+    ```sql
+    CREATE DATABASE portfolio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'portfolio'@'localhost' IDENTIFIED BY 'your-password';
+    GRANT ALL PRIVILEGES ON portfolio.* TO 'portfolio'@'localhost';
+    -- Needed only to run the test suite (Django creates a `test_portfolio` database):
+    GRANT ALL PRIVILEGES ON test_portfolio.* TO 'portfolio'@'localhost';
+    FLUSH PRIVILEGES;
+    ```
+    > With `DB_HOST=127.0.0.1` MySQL connects over TCP: if access is denied, also create the user for `'portfolio'@'127.0.0.1'`.
+
+6.  **Run database migrations:**
     ```bash
     python manage.py migrate
     ```
 
-6.  **Create a superuser (for admin access):**
+7.  **Create a superuser (for admin access):**
     ```bash
     python manage.py createsuperuser
     ```
 
-7.  **Start the development server:**
+8.  **Start the development server:**
     ```bash
     python manage.py runserver
     ```
 
-8.  **Access the application:**
+9.  **Access the application:**
     *   Website: `http://127.0.0.1:8000/`
     *   Admin Panel: `http://127.0.0.1:8000/<ADMIN_URL>` (the value defined in your `.env`)
 
-9.  **Run the tests:**
+10. **Run the tests:**
     ```bash
     python manage.py test portfolio
     ```
+
+## Database Configuration
+
+The database is selected with the `DB_ENGINE` environment variable:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `DB_ENGINE` | `sqlite` | `mysql` or `sqlite` |
+| `DB_NAME` | `portfolio` | MySQL database name |
+| `DB_USER` | `portfolio` | MySQL user |
+| `DB_PASSWORD` | *(empty)* | MySQL password |
+| `DB_HOST` | `127.0.0.1` | MySQL host |
+| `DB_PORT` | `3306` | MySQL port |
+| `SQLITE_PATH` | `db.sqlite3` | SQLite file (when `DB_ENGINE=sqlite`) |
+
+The MySQL driver depends on the OS (handled automatically by `requirements.txt` environment markers and `config/__init__.py`):
+
+*   **macOS:** **PyMySQL** (pure Python, no compilation needed), registered as `MySQLdb`.
+*   **Linux (VPS):** **mysqlclient** (C extension, faster). Install its build dependencies before `pip install -r requirements.txt`:
+    ```bash
+    sudo apt install python3-dev default-libmysqlclient-dev build-essential pkg-config
+    ```
+
+Connections use `utf8mb4` (emoji support) and strict SQL mode. Django 5.2 requires **MySQL 8.0.11+** or **MariaDB 10.5+** (XAMPP ships MariaDB 10.4, which is not supported).
+
+### Migrating from SQLite to MySQL
+
+The `merge_sqlite` management command copies one or more SQLite databases into the configured (MySQL) database:
+
+```bash
+# 1. Target database must be migrated and empty
+python manage.py migrate
+
+# 2. Merge
+python manage.py merge_sqlite --vps db_vps.sqlite3 --local db.sqlite3
+```
+
+*   `--vps`: full import (content, users, short links, contact messages, visits...). Original IDs are preserved.
+*   `--local`: only contact messages and visitor logs are appended, with **new IDs** to avoid collisions (customizable with `--append-models app.model,...`).
+*   Everything runs in a single transaction: if anything fails, nothing is written. The command refuses to run on a non-empty database (unless `--force`).
 
 ## Contact Form Protection (reCAPTCHA)
 
@@ -117,7 +169,7 @@ Check the `deployment/` directory for detailed configuration templates:
 *   `deployment/abdelmfossa.com`: Nginx server block configuration
 *   `deployment/README.md`: Step-by-step instructions for server configuration and SSL setup (Certbot).
 
-> **Reminder:** On the server, set `DEBUG=False` and fill in `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` in the production `.env`, then restart Gunicorn.
+> **Reminder:** On the server, set `DEBUG=False`, fill in the `DB_*` variables and `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` in the production `.env`, then restart Gunicorn.
 
 ## License
 

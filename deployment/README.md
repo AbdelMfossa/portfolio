@@ -48,3 +48,129 @@ sudo certbot --nginx -d abdelmfossa.com -d www.abdelmfossa.com
 ```
 
 Cerbot va automatiquement trouver ton bloc server dans le fichier /etc/nginx/sites-available/abdelmfossa.com et ajouter le HTTPS sécurisé !
+
+
+---
+
+## 4. Migration SQLite → MySQL
+
+Cette procédure bascule le site de `db.sqlite3` vers MySQL **sans perte de données** (contenu, utilisateur admin, liens courts, messages, visites). Prévoir ~15 min ; le site reste en ligne sur SQLite jusqu'au redémarrage final.
+
+> Les sessions ne sont pas migrées : tu devras simplement te reconnecter à l'admin.
+
+### 4.1 Sauvegarde
+
+```bash
+cd /var/www/portfolio
+cp db.sqlite3 ~/db.sqlite3.backup-$(date +%Y%m%d-%H%M)
+cp .env ~/.env.backup-$(date +%Y%m%d-%H%M)
+```
+
+### 4.2 Installer MySQL 8 et les dépendances de `mysqlclient`
+
+```bash
+sudo apt update
+sudo apt install mysql-server python3-dev default-libmysqlclient-dev build-essential pkg-config
+sudo systemctl enable --now mysql
+sudo mysql_secure_installation   # recommandé
+```
+
+> Django 5.2 exige **MySQL 8.0.11+** (ou MariaDB 10.5+). Vérifie avec `mysql --version`.
+
+### 4.3 Créer la base et l'utilisateur
+
+Génère un mot de passe (`openssl rand -base64 24`), puis :
+
+```bash
+sudo mysql
+```
+```sql
+CREATE DATABASE portfolio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'portfolio'@'localhost' IDENTIFIED BY 'MOT_DE_PASSE_GENERE';
+CREATE USER 'portfolio'@'127.0.0.1' IDENTIFIED BY 'MOT_DE_PASSE_GENERE';
+GRANT ALL PRIVILEGES ON portfolio.* TO 'portfolio'@'localhost';
+GRANT ALL PRIVILEGES ON portfolio.* TO 'portfolio'@'127.0.0.1';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+### 4.4 Mettre à jour le code et les dépendances
+
+```bash
+cd /var/www/portfolio
+git pull
+source venv/bin/activate
+pip install -r requirements.txt   # installe mysqlclient (Linux) ; PyMySQL n'est utilisé que sur macOS
+```
+
+### 4.5 Configurer le `.env`
+
+Ajoute / modifie dans `/var/www/portfolio/.env` :
+
+```env
+DEBUG=False
+
+DB_ENGINE=mysql
+DB_NAME=portfolio
+DB_USER=portfolio
+DB_PASSWORD=MOT_DE_PASSE_GENERE
+DB_HOST=127.0.0.1
+DB_PORT=3306
+
+# reCAPTCHA v2 Invisible (https://www.google.com/recaptcha/admin)
+RECAPTCHA_SITE_KEY=...
+RECAPTCHA_SECRET_KEY=...
+```
+
+> ⚠️ Dès que ce `.env` est enregistré, toute commande `manage.py` vise MySQL. Gunicorn, lui, continue sur SQLite tant qu'il n'est pas redémarré.
+
+### 4.6 Créer les tables et importer les données
+
+```bash
+python manage.py check --database default      # teste la connexion MySQL
+python manage.py migrate
+python manage.py merge_sqlite --vps db.sqlite3
+```
+
+La commande affiche le nombre d'objets importés par modèle. Elle s'exécute en **une seule transaction** (tout ou rien) et refuse de tourner sur une base non vide. Les valeurs refusées par MySQL (IP invalides injectées par des bots, textes trop longs) sont corrigées et signalées par `Corrigé : ...`.
+
+> Pour importer aussi des données d'une autre base (ex. ta base locale) : `--local autre.sqlite3` (seuls les messages de contact et les visites sont ajoutés, avec de nouveaux ID).
+
+### 4.7 Basculer le site
+
+```bash
+python manage.py collectstatic --noinput
+sudo systemctl restart gunicorn_portfolio
+sudo systemctl status gunicorn_portfolio --no-pager
+```
+
+Vérifie le site, l'admin (reconnexion), un lien court et le formulaire de contact (badge reCAPTCHA visible en bas à droite).
+
+### 4.8 Retour arrière (si besoin)
+
+Remets `DB_ENGINE=sqlite` dans le `.env` (ou restaure `~/.env.backup-*`) puis `sudo systemctl restart gunicorn_portfolio`. Le fichier `db.sqlite3` n'a pas été modifié par la migration.
+
+### 4.9 Après quelques jours
+
+- Archive puis supprime `db.sqlite3` du dossier du projet.
+- Sauvegarde régulière de MySQL, par ex. via cron :
+  ```bash
+  mysqldump --single-transaction -u portfolio -p portfolio | gzip > ~/backups/portfolio-$(date +%F).sql.gz
+  ```
+
+---
+
+## 5. Nettoyage des messages de spam
+
+Les messages envoyés par des bots avant l'ajout de reCAPTCHA peuvent être détectés automatiquement (liens telegra.ph, arnaques, domaines jetables, envois de masse, charabia...) :
+
+```bash
+python manage.py clean_contact_spam            # simulation : affiche le bilan et les messages conservés
+python manage.py clean_contact_spam --delete   # suppression effective des messages détectés
+```
+
+Les messages conservés (prospection commerciale, vrais contacts) sont listés pour être triés manuellement dans l'admin.
+
+## 6. IP des visiteurs
+
+Django lit l'IP réelle dans l'en-tête `X-Real-IP`, défini par Nginx via `include proxy_params` (voir `abdelmfossa.com`). `X-Forwarded-For` est volontairement ignoré car falsifiable par le client. Si tu modifies la config Nginx, garde `include proxy_params;` dans le bloc `location /`.

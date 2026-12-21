@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.contrib import messages
 from django.conf import settings
 from .forms import ContactForm
+from .utils import get_client_ip
 from .models import Tag, Project, Article, Event, Video, Certification, Skill, Experience
 
 def home(request):
@@ -58,7 +59,7 @@ def videos(request):
 
 def contact(request):
     if request.method == 'POST':
-        form = ContactForm(request.POST, remote_ip=request.META.get('REMOTE_ADDR'))
+        form = ContactForm(request.POST, remote_ip=get_client_ip(request))
         if form.is_valid():
             form.save()
             messages.success(request, "Merci ! Votre message a été envoyé avec succès.")
