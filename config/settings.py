@@ -163,6 +163,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SITE_ID = 1
 
+# Google reCAPTCHA v2 "Invisible" (formulaire de contact)
+# Le challenge n'est affiché à l'utilisateur que si Google juge l'interaction suspecte.
+# Si les clés ne sont pas définies, la vérification est désactivée (pratique en dev).
+RECAPTCHA_SITE_KEY = os.getenv('RECAPTCHA_SITE_KEY', '')
+RECAPTCHA_SECRET_KEY = os.getenv('RECAPTCHA_SECRET_KEY', '')
+RECAPTCHA_ENABLED = bool(RECAPTCHA_SITE_KEY and RECAPTCHA_SECRET_KEY)
+
 # Security Best Practices (Production)
 if not DEBUG:
     SECURE_BROWSER_XSS_FILTER = True

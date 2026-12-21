@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
+from django.conf import settings
 from .forms import ContactForm
 from .models import Tag, Project, Article, Event, Video, Certification, Skill, Experience
 
@@ -57,17 +58,24 @@ def videos(request):
 
 def contact(request):
     if request.method == 'POST':
-        form = ContactForm(request.POST)
+        form = ContactForm(request.POST, remote_ip=request.META.get('REMOTE_ADDR'))
         if form.is_valid():
             form.save()
             messages.success(request, "Merci ! Votre message a été envoyé avec succès.")
             return redirect('contact')
         else:
-            messages.error(request, "Une erreur est survenue. Veuillez vérifier les champs du formulaire.")
+            if form.has_error('__all__', 'recaptcha'):
+                messages.error(request, form.non_field_errors()[0])
+            else:
+                messages.error(request, "Une erreur est survenue. Veuillez vérifier les champs du formulaire.")
     else:
         form = ContactForm()
         
-    return render(request, 'portfolio/contact.html', {'form': form})
+    return render(request, 'portfolio/contact.html', {
+        'form': form,
+        'recaptcha_enabled': settings.RECAPTCHA_ENABLED,
+        'recaptcha_site_key': settings.RECAPTCHA_SITE_KEY,
+    })
 
 def trigger_error(request):
     """Fonction temporaire pour simuler une erreur 500"""
