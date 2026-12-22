@@ -13,21 +13,24 @@
     <meta property="og:title" content="{% block og_title %}{% trans "Abdel Aziz Mfossa | Portfolio" %}{% endblock %}">
     <meta property="og:description" content="{% block og_description %}{% trans "Portfolio d'Abdel Aziz Mfossa, Ingénieur Google Workspace et consultant expert en automatisation. Découvrez mes solutions Cloud, scripts Apps Script et projets tech." %}{% endblock %}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
-    <meta property="og:locale" content="{{ request.LANGUAGE_CODE }}_{{ request.LANGUAGE_CODE|upper }}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:locale" content="{% if request.LANGUAGE_CODE == 'en' %}en_US{% else %}fr_FR{% endif %}">
+    <meta property="og:locale:alternate" content="{% if request.LANGUAGE_CODE == 'en' %}fr_FR{% else %}en_US{% endif %}">
     
     {# On ajoute ?v=2.1 pour forcer le rafraîchissement du cache des réseaux sociaux #}
     <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/og_banner.png' %}?v=2.1{% endblock %}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     
-    <!-- Twitter -->
+    <!-- Twitter / X (hérite automatiquement de og:title, og:description et og:image) -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% block twitter_title %}{% trans "Abdel Aziz Mfossa | Portfolio" %}{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}{% trans "Ingénieur Google Workspace & Transformateur Digital." %}{% endblock %}">
-    <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/og_banner.png' %}?v=2.1{% endblock %}">
 
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    {% if request.resolver_match and request.resolver_match.url_name and not request.resolver_match.kwargs %}
+    {% language 'fr' %}<link rel="alternate" hreflang="fr" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">
+    <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
+    {% language 'en' %}<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
+    {% endif %}
     <link rel="alternate" type="application/rss+xml" title="Abdel Aziz Mfossa - RSS Feed" href="{% url 'article_feed' %}">
 
     <!-- Tailwind CSS via CDN -->
@@ -77,7 +80,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Abdel Aziz Mfossa",
-      "url": "{{ request.build_absolute_uri }}",
+      "url": "{{ request.scheme }}://{{ request.get_host }}/",
       "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/Profile Abdel.jpg' %}",
       "jobTitle": "Google Workspace Engineer",
       "sameAs": [
@@ -85,8 +88,8 @@
         "https://linkedin.com/in/AbdelMfossa",
         "https://twitter.com/AbdelMfossa",
         "https://x.com/AbdelMfossa",
-        "http://medium.com/@abdelmfossa",
-        "http://youtube.com/@AbdelMfossa",
+        "https://medium.com/@abdelmfossa",
+        "https://youtube.com/@AbdelMfossa",
         "https://github.com/AbdelMfossa"
       ],
       "description": "{% trans "Ingénieur Google Workspace certifié, expert en automatisation de processus et Lead du GDG Yaoundé." %}"

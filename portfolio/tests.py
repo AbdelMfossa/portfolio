@@ -209,3 +209,36 @@ class ContactNotificationTests(TestCase):
             _dispatch_notifications('Bob', 'bob@example.com', 'Test', 'Message')
         post.assert_not_called()
         self.assertEqual(len(mail.outbox), 0)
+
+
+class SeoTests(TestCase):
+    def test_canonical_strips_query_params_and_includes_hreflang(self):
+        resp = self.client.get('/projects/?utm_source=linkedin', HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, '<link rel="canonical" href="http://testserver/projects/">')
+        self.assertContains(resp, '<meta property="og:url" content="http://testserver/projects/">')
+        self.assertContains(resp, 'hreflang="fr" href="http://testserver/projects/"')
+        self.assertContains(resp, 'hreflang="en" href="http://testserver/en/projects/"')
+        self.assertContains(resp, 'hreflang="x-default" href="http://testserver/projects/"')
+        self.assertContains(resp, '<meta property="og:locale" content="fr_FR">')
+
+    def test_english_page_uses_valid_og_locale(self):
+        resp = self.client.get('/en/projects/', HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, '<meta property="og:locale" content="en_US">')
+
+    def test_sitemap_is_multilingual_and_has_no_duplicates(self):
+        import xml.etree.ElementTree as ET
+        resp = self.client.get('/sitemap.xml')
+        self.assertEqual(resp.status_code, 200)
+        root = ET.fromstring(resp.content)
+        ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        locs = [el.text for el in root.findall('.//sm:loc', ns)]
+        self.assertEqual(len(locs), len(set(locs)), f"Doublons dans sitemap: {locs}")
+        self.assertTrue(any('/en/projects/' in u for u in locs))
+        self.assertTrue(any(u.endswith('/projects/') for u in locs))
+
+    def test_favicon_root_redirects_permanently(self):
+        resp = self.client.get('/favicon.ico')
+        self.assertEqual(resp.status_code, 301)
+        self.assertIn('favicon/favicon.ico', resp['Location'])

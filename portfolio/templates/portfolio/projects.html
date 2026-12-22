@@ -45,7 +45,7 @@
                 class="project-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl dark:shadow-none transition-all duration-300 flex flex-col overflow-hidden group">
                 <!-- Image de couverture -->
                 <div class="h-56 relative overflow-hidden bg-slate-100 dark:bg-slate-700">
-                    <img loading="lazy" src="{% if project.image %}{{ project.image.url }}{% elif project.image_url %}{{ project.image_url }}{% else %}{% static 'portfolio/images/default_project.jpg' %}{% endif %}"
+                    <img loading="lazy" src="{% if project.image %}{{ project.image.url }}{% elif project.image_url %}{{ project.image_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
                         alt="{{ project.title }}"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>

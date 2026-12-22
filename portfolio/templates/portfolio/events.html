@@ -42,7 +42,7 @@
                 class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden hover:shadow-xl dark:shadow-none hover:border-blue-300 dark:hover:border-blue-500 transition-all duration-300 flex flex-col md:flex-row group">
                 <!-- Image & Date -->
                 <div class="w-full md:w-2/5 h-64 md:h-auto relative overflow-hidden bg-slate-100 dark:bg-slate-900 flex-shrink-0">
-                    <img loading="lazy" src="{% if event.image %}{{ event.image.url }}{% elif event.image_url %}{{ event.image_url }}{% else %}{% static 'portfolio/images/default_event.jpg' %}{% endif %}"
+                    <img loading="lazy" src="{% if event.image %}{{ event.image.url }}{% elif event.image_url %}{{ event.image_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
                         alt="{{ event.title }}"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
 

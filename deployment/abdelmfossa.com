@@ -1,6 +1,13 @@
+# Redirection 301 www -> apex (évite le contenu dupliqué dans Google)
 server {
     listen 80;
-    server_name abdelmfossa.com www.abdelmfossa.com;
+    server_name www.abdelmfossa.com;
+    return 301 https://abdelmfossa.com$request_uri;
+}
+
+server {
+    listen 80;
+    server_name abdelmfossa.com;
     client_max_body_size 20M;
 
     # /favicon.ico est servi par Django/WhiteNoise (redirection 301 vers le fichier statique hashé)

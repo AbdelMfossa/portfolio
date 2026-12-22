@@ -56,7 +56,7 @@
             <!-- Miniature Grande -->
             <a href="{{ featured_video.youtube_url }}" target="_blank" rel="noopener noreferrer"
                 class="w-full lg:w-3/5 h-64 lg:h-[400px] relative overflow-hidden bg-slate-900 flex-shrink-0 block cursor-pointer">
-                <img loading="lazy" src="{% if featured_video.thumbnail %}{{ featured_video.thumbnail.url }}{% elif featured_video.thumbnail_url %}{{ featured_video.thumbnail_url }}{% else %}{% static 'portfolio/images/default_video.jpg' %}{% endif %}"
+                <img loading="lazy" src="{% if featured_video.thumbnail %}{{ featured_video.thumbnail.url }}{% elif featured_video.thumbnail_url %}{{ featured_video.thumbnail_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
                     alt="{{ featured_video.title }}"
                     class="w-full h-full object-cover group-hover:scale-105 group-hover:opacity-80 transition-all duration-700">
 
@@ -133,7 +133,7 @@
             <article class="flex flex-col group">
                 <a href="{{ video.youtube_url }}" target="_blank" rel="noopener noreferrer"
                     class="w-full aspect-video relative overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-xl mb-4 block cursor-pointer border border-slate-200 dark:border-slate-800 transition-colors">
-                    <img loading="lazy" src="{% if video.thumbnail %}{{ video.thumbnail.url }}{% elif video.thumbnail_url %}{{ video.thumbnail_url }}{% else %}{% static 'portfolio/images/default_video.jpg' %}{% endif %}"
+                    <img loading="lazy" src="{% if video.thumbnail %}{{ video.thumbnail.url }}{% elif video.thumbnail_url %}{{ video.thumbnail_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
                         alt="{{ video.title }}"
                         class="w-full h-full object-cover group-hover:scale-105 group-hover:opacity-90 transition-all duration-500">
 
