@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import F
 from django.utils.translation import gettext_lazy as _
 
 class ShortLink(models.Model):
@@ -17,5 +18,4 @@ class ShortLink(models.Model):
         return f"{self.short_code} -> {self.target_url}"
     
     def increment_clicks(self):
-        self.clicks += 1
-        self.save()
+        ShortLink.objects.filter(pk=self.pk).update(clicks=F('clicks') + 1)

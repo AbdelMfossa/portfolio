@@ -29,8 +29,8 @@ sitemaps = {
 urlpatterns = [
     # Si ADMIN_URL est différent du classique 'admin/', on bloque le chemin classique
     path('admin/', admin_honeypot) if ADMIN_URL != 'admin/' else path('__placeholder__/', admin_honeypot),
+    path(f'{ADMIN_URL}rosetta/', include('rosetta.urls')),
     path(f'{ADMIN_URL}', admin.site.urls),
-    path('rosetta/', include('rosetta.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', robots_txt, name='robots_txt'),

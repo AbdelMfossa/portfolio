@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.urls import path
 from . import views
 
@@ -8,5 +9,9 @@ urlpatterns = [
     path('events/', views.events, name='events'),
     path('videos/', views.videos, name='videos'),
     path('contact/', views.contact, name='contact'),
-    path('trigger-error/', views.trigger_error),
 ]
+
+if settings.DEBUG:
+    urlpatterns += [
+        path('trigger-error/', views.trigger_error),
+    ]

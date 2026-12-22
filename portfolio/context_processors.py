@@ -42,12 +42,13 @@ def _fetch_stats() -> dict:
               .count()
         )
 
-        # Sessions distinctes = visiteurs uniques par clé de session
-        # 1 visiteur qui visite 8 pages = 1 session (comme Google Analytics)
-        session_count = qs.values('session_key').distinct().count()
-
-        # Pages vues totales (pour info dans l'admin, pas le badge)
-        page_view_count = qs.count()
+        # Sessions distinctes + pages vues totales en une seule requête d'agrégation
+        agg = qs.aggregate(
+            sessions=Count('session_key', distinct=True),
+            page_views=Count('id'),
+        )
+        session_count = agg['sessions'] or 0
+        page_view_count = agg['page_views'] or 0
 
         return {
             'visitor_country_count': country_count,

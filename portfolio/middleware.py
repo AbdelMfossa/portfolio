@@ -2,27 +2,32 @@
 Middleware de tracking des visiteurs pour le portfolio.
 
 Fonctionnalités :
-- Enregistrement asynchrone (thread) pour ne pas ralentir les réponses
-- Déduplication par session (fenêtre de 30 min) : une actualisation de page n'est PAS recomptée
-- En mode DEBUG : IP complète affichée, données fictives pour l'IP locale (tests)
-- En production (DEBUG=False) : IP anonymisée automatiquement (RGPD)
-- L'URL admin (définie dans .env via ADMIN_URL) est exclue du tracking
-- Les bots sont ignorés via user-agents
-- Géolocalisation via ip-api.com (sans clé API, gratuit)
+- Enregistrement asynchrone via un pool borné (ThreadPoolExecutor) pour éviter
+  les pics de threads et fermer proprement les connexions DB à la fin de chaque tâche.
+- Déduplication par session pour les humains (fenêtre de 30 min) et en mémoire
+  pour les bots (sans créer de lignes dans django_session).
+- L'URL admin (définie dans .env via ADMIN_URL) est exclue du tracking.
+- Géolocalisation via ip-api.com avec cache LRU borné.
 """
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import ipaddress
-import threading
-import urllib.request
 import json
-import time
+import logging
 import os
+import threading
+import time
+import urllib.request
 from urllib.parse import urlparse
 
-from django.utils import timezone
 from django.conf import settings
+from django.db import connection
+from django.utils import timezone
 
 from portfolio.utils import get_client_ip
+
+logger = logging.getLogger(__name__)
 
 try:
     from user_agents import parse as parse_ua
@@ -38,7 +43,7 @@ except ImportError:
 # En production (DEBUG=False) → IP anonymisée pour la conformité RGPD.
 # Pour forcer l'anonymisation même en debug : VISITOR_ANONYMIZE_IP = True dans settings.py
 # ANONYMIZE_IP = getattr(settings, 'VISITOR_ANONYMIZE_IP', not settings.DEBUG)
-ANONYMIZE_IP = False # False pour le dev local uniquement
+ANONYMIZE_IP = False  # False pour le dev local uniquement
 
 # Fenêtre de déduplication : une même page n'est comptée qu'une fois
 # par session dans cet intervalle de temps.
@@ -57,9 +62,18 @@ KNOWN_BOT_UA_PATTERNS = (
 # URL admin récupérée depuis le .env pour être exclue du tracking
 _ADMIN_URL_PREFIX = '/' + os.environ.get('ADMIN_URL', 'admin/')
 
-# Cache en mémoire des résultats de géolocalisation (IP → dict)
-_geo_cache: dict = {}
+# Cache LRU borné des résultats de géolocalisation (IP → dict)
+_GEO_CACHE_MAX = 2048
+_geo_cache: OrderedDict = OrderedDict()
 _geo_lock = threading.Lock()
+
+# Déduplication en mémoire pour les bots (évite de créer des sessions DB)
+_BOT_DEDUP_MAX = 500
+_bot_dedup: OrderedDict = OrderedDict()
+_bot_dedup_lock = threading.Lock()
+
+# Pool borné pour les écritures asynchrones (évite les pics de threads & connexions MySQL)
+_executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='visitor-log')
 
 
 def _get_ignored_prefixes() -> tuple:
@@ -93,9 +107,38 @@ def _get_client_ip(request) -> str:
     return get_client_ip(request)
 
 
+def _parse_user_agent(ua_string: str) -> tuple:
+    """Retourne (browser, browser_version, os_name, device_type)."""
+    browser = browser_version = os_name = device_type = ''
+    if HAS_UA and ua_string:
+        ua = parse_ua(ua_string)
+        browser = ua.browser.family or ''
+        browser_version = ua.browser.version_string or ''
+        os_name = ua.os.family or ''
+        if ua.is_bot:
+            device_type = 'bot'
+        elif ua.is_mobile:
+            device_type = 'mobile'
+        elif ua.is_tablet:
+            device_type = 'tablet'
+        elif ua.is_pc:
+            device_type = 'desktop'
+        else:
+            device_type = 'other'
+
+    if device_type != 'bot':
+        ua_lower = ua_string.lower()
+        if any(pattern in ua_lower for pattern in KNOWN_BOT_UA_PATTERNS):
+            device_type = 'bot'
+            if not browser:
+                browser = ua_string.split('/')[0][:50] if ua_string else 'Bot inconnu'
+
+    return browser, browser_version, os_name, device_type
+
+
 def _get_geo(ip: str) -> dict:
     """
-    Géolocalise une IP via ip-api.com (gratuit, 1000 req/min, sans clé API).
+    Géolocalise une IP via ip-api.com (gratuit, sans clé API) avec cache LRU borné.
 
     - En mode DEBUG : retourne des données fictives pour les IPs locales (127.x, 192.168.x…)
       afin de tester l'interface admin sans serveur de production.
@@ -107,7 +150,6 @@ def _get_geo(ip: str) -> dict:
     is_local = ip.startswith(('127.', '192.168.', '10.', '::1'))
     if is_local:
         if settings.DEBUG:
-            # Données fictives pour le dev local uniquement
             return {
                 'country':      'Local (Dev)',
                 'country_code': 'XX',
@@ -116,9 +158,9 @@ def _get_geo(ip: str) -> dict:
             }
         return {}
 
-    # Vérifier le cache d'abord
     with _geo_lock:
         if ip in _geo_cache:
+            _geo_cache.move_to_end(ip)
             return _geo_cache[ip]
 
     try:
@@ -134,6 +176,9 @@ def _get_geo(ip: str) -> dict:
                 }
                 with _geo_lock:
                     _geo_cache[ip] = result
+                    _geo_cache.move_to_end(ip)
+                    if len(_geo_cache) > _GEO_CACHE_MAX:
+                        _geo_cache.popitem(last=False)
                 return result
     except Exception:
         pass
@@ -152,9 +197,9 @@ def _get_referrer_domain(referrer: str) -> str:
         return ''
 
 
-def _get_session_hash(request) -> str:
-    """Génère une clé de session anonyme à partir de l'IP + User-Agent (sans stocker de données perso)."""
-    raw = f"{_get_client_ip(request)}{request.META.get('HTTP_USER_AGENT', '')}"
+def _compute_session_hash(raw_ip: str, ua_string: str) -> str:
+    """Génère une clé de session anonyme à partir de l'IP + User-Agent."""
+    raw = f"{raw_ip}{ua_string}"
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
 
 
@@ -162,9 +207,24 @@ def _get_session_hash(request) -> str:
 # Déduplication
 # ---------------------------------------------------------------------------
 
+def _should_log_bot(raw_ip: str, path: str) -> bool:
+    """Déduplique les visites de bots en mémoire sans créer de session en base."""
+    key = (raw_ip, path)
+    now_ts = time.time()
+    with _bot_dedup_lock:
+        last_ts = _bot_dedup.get(key)
+        if last_ts and (now_ts - last_ts) < DEDUP_WINDOW_SECONDS:
+            return False
+        _bot_dedup[key] = now_ts
+        _bot_dedup.move_to_end(key)
+        if len(_bot_dedup) > _BOT_DEDUP_MAX:
+            _bot_dedup.popitem(last=False)
+    return True
+
+
 def _should_log(request, path: str) -> bool:
     """
-    Retourne True uniquement si cette visite doit être enregistrée.
+    Retourne True uniquement si cette visite humaine doit être enregistrée.
 
     Logique : si la même session a déjà visité cette page dans les
     DEDUP_WINDOW_SECONDS dernières secondes, on renvoie False (doublon ignoré).
@@ -178,12 +238,10 @@ def _should_log(request, path: str) -> bool:
 
     last_visit_ts = visited.get(path)
     if last_visit_ts and (now_ts - last_visit_ts) < DEDUP_WINDOW_SECONDS:
-        return False  # Déjà loggé récemment → on ignore
+        return False
 
-    # Mémoriser la visite dans la session
     visited[path] = now_ts
 
-    # Limiter la taille du dict en session (max 50 pages)
     if len(visited) > 50:
         oldest_key = min(visited, key=visited.get)
         del visited[oldest_key]
@@ -197,73 +255,41 @@ def _should_log(request, path: str) -> bool:
 # Enregistrement asynchrone
 # ---------------------------------------------------------------------------
 
-def _log_visit_async(request, path: str):
+def _log_visit_async(path: str, raw_ip: str, ua_string: str, referrer: str,
+                     language: str, browser: str, browser_version: str,
+                     os_name: str, device_type: str):
     """
-    Collecte toutes les informations disponibles sur le visiteur
-    et les sauvegarde en base de données.
-    Exécuté dans un thread séparé pour ne pas ralentir la réponse HTTP.
+    Enregistre la visite en base de données dans un worker du pool.
+    Ferme systématiquement la connexion DB du thread pour éviter toute fuite MySQL.
     """
     from portfolio.models import VisitorLog
 
-    raw_ip    = _get_client_ip(request)
-    ua_string = request.META.get('HTTP_USER_AGENT', '')
-    referrer  = request.META.get('HTTP_REFERER', '')
-    language  = request.META.get('HTTP_ACCEPT_LANGUAGE', '').split(',')[0][:20]
+    try:
+        geo = _get_geo(raw_ip)
+        stored_ip = raw_ip if not ANONYMIZE_IP else _anonymize_ip(raw_ip)
 
-    # --- Parse du User-Agent ---
-    browser = browser_version = os_name = device_type = ''
-    if HAS_UA and ua_string:
-        ua = parse_ua(ua_string)
-        browser         = ua.browser.family or ''
-        browser_version = ua.browser.version_string or ''
-        os_name         = ua.os.family or ''
-        if ua.is_bot:
-            device_type = 'bot'
-        elif ua.is_mobile:
-            device_type = 'mobile'
-        elif ua.is_tablet:
-            device_type = 'tablet'
-        elif ua.is_pc:
-            device_type = 'desktop'
-        else:
-            device_type = 'other'
-
-    # Détection étendue : patterns UA connus comme bots mais non détectés
-    # (Go-http-client, curl, Python-requests, scanners, etc.)
-    if device_type != 'bot':
-        ua_lower = ua_string.lower()
-        if any(pattern in ua_lower for pattern in KNOWN_BOT_UA_PATTERNS):
-            device_type = 'bot'
-            if not browser:  # Récupérer au moins le nom du client
-                browser = ua_string.split('/')[0][:50] if ua_string else 'Bot inconnu'
-
-    # Les bots sont ENREGISTRÉS avec device_type='bot' (visibles dans l'admin)
-    # On ne les ignore plus pour permettre leur analyse et comptabilisation séparée
-
-    # --- Géolocalisation ---
-    geo = _get_geo(raw_ip)
-
-    # --- Choix IP complète ou anonymisée ---
-    stored_ip = raw_ip if not ANONYMIZE_IP else _anonymize_ip(raw_ip)
-
-    VisitorLog.objects.create(
-        page            = path,
-        ip_address      = stored_ip,
-        session_key     = _get_session_hash(request),
-        country         = geo.get('country', ''),
-        country_code    = geo.get('country_code', ''),
-        city            = geo.get('city', ''),
-        region          = geo.get('region', ''),
-        browser         = browser,
-        browser_version = browser_version,
-        os              = os_name,
-        device_type     = device_type,
-        referrer        = referrer[:500],
-        referrer_domain = _get_referrer_domain(referrer),
-        language        = language,
-        user_agent      = ua_string[:500],
-        timestamp       = timezone.now(),
-    )
+        VisitorLog.objects.create(
+            page            = path[:300],
+            ip_address      = stored_ip or None,
+            session_key     = _compute_session_hash(raw_ip, ua_string),
+            country         = geo.get('country', '')[:100],
+            country_code    = geo.get('country_code', '')[:5],
+            city            = geo.get('city', '')[:100],
+            region          = geo.get('region', '')[:100],
+            browser         = browser[:100],
+            browser_version = browser_version[:30],
+            os              = os_name[:100],
+            device_type     = device_type or 'other',
+            referrer        = referrer[:500],
+            referrer_domain = _get_referrer_domain(referrer)[:150],
+            language        = language,
+            user_agent      = ua_string[:500],
+            timestamp       = timezone.now(),
+        )
+    except Exception as exc:
+        logger.debug("VisitorLog write skipped: %s", exc)
+    finally:
+        connection.close()
 
 
 # ---------------------------------------------------------------------------
@@ -274,11 +300,10 @@ class VisitorTrackingMiddleware:
     """
     Middleware Django léger pour le tracking des visiteurs.
 
-    Ce middleware :
-    1. Laisse passer la requête normalement (aucun délai ajouté)
-    2. Vérifie si la page doit être loggée (exclusions, méthode, statut)
-    3. Vérifie la déduplication via la session
-    4. Lance l'enregistrement dans un thread daemon en arrière-plan
+    1. Laisse passer la requête normalement
+    2. Vérifie exclusions, Content-Type, statut 200, méthode GET
+    3. Détecte les bots avant toute écriture de session (évite de gonfler django_session)
+    4. Soumet l'enregistrement au pool borné (ThreadPoolExecutor)
     """
 
     def __init__(self, get_response):
@@ -305,16 +330,26 @@ class VisitorTrackingMiddleware:
         if request.method != 'GET':
             return response
 
-        # 5) Vérification de déduplication par session
-        if not _should_log(request, path):
-            return response
+        # 5) Extraire les infos de la requête de façon synchrone
+        raw_ip = _get_client_ip(request)
+        ua_string = request.META.get('HTTP_USER_AGENT', '')
+        referrer = request.META.get('HTTP_REFERER', '')
+        language = request.META.get('HTTP_ACCEPT_LANGUAGE', '').split(',')[0][:20]
+        browser, browser_version, os_name, device_type = _parse_user_agent(ua_string)
 
-        # 6) Enregistrement asynchrone (thread daemon)
-        thread = threading.Thread(
-            target=_log_visit_async,
-            args=(request, path),
-            daemon=True
+        # 6) Déduplication : bots en mémoire (pas de session DB), humains en session
+        if device_type == 'bot':
+            if not _should_log_bot(raw_ip, path):
+                return response
+        else:
+            if not _should_log(request, path):
+                return response
+
+        # 7) Enregistrement asynchrone via le pool borné
+        _executor.submit(
+            _log_visit_async,
+            path, raw_ip, ua_string, referrer, language,
+            browser, browser_version, os_name, device_type,
         )
-        thread.start()
 
         return response

@@ -49,13 +49,13 @@ class VisitorLogAdmin(admin.ModelAdmin):
 
     def changelist_view(self, request, extra_context=None):
         """Injecte les statistiques dans la vue liste."""
-        now   = timezone.now()
-        today = now.date()
+        now = timezone.now()
+        start_of_day = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
         qs = VisitorLog.objects.exclude(device_type='bot')
 
         stats = {
-            'total_today':   qs.filter(timestamp__date=today).count(),
+            'total_today':   qs.filter(timestamp__gte=start_of_day).count(),
             'total_7d':      qs.filter(timestamp__gte=now - timedelta(days=7)).count(),
             'total_30d':     qs.filter(timestamp__gte=now - timedelta(days=30)).count(),
             'total_all':     qs.count(),

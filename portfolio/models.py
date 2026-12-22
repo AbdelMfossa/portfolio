@@ -50,6 +50,7 @@ class VisitorLog(models.Model):
             models.Index(fields=['country_code']),
             models.Index(fields=['device_type']),
             models.Index(fields=['page']),
+            models.Index(fields=['session_key']),
         ]
 
     def __str__(self):

@@ -7,11 +7,11 @@ from .utils import get_client_ip
 from .models import Tag, Project, Article, Event, Video, Certification, Skill, Experience
 
 def home(request):
-    projects = Project.objects.filter(status='production', is_active=True)[:2]
+    projects = Project.objects.filter(status='production', is_active=True).prefetch_related('tags')[:2]
     articles = Article.objects.filter(is_active=True)[:3]
     recent_videos = Video.objects.filter(is_active=True)[:3]
     events = Event.objects.filter(is_active=True)[:3]
-    certifications = Certification.objects.filter(is_active=True)
+    certifications = Certification.objects.filter(is_active=True).prefetch_related('tags')
     skills = Skill.objects.filter(is_active=True)
     experiences = Experience.objects.all()
     
@@ -26,7 +26,7 @@ def home(request):
     })
 
 def projects(request):
-    projects_list = Project.objects.filter(is_active=True)
+    projects_list = Project.objects.filter(is_active=True).prefetch_related('tags')
     tags = Tag.objects.filter(projects__is_active=True).distinct()
     return render(request, 'portfolio/projects.html', {
         'projects': projects_list,
@@ -34,7 +34,7 @@ def projects(request):
     })
 
 def blog(request):
-    articles_list = Article.objects.filter(is_active=True)
+    articles_list = Article.objects.filter(is_active=True).prefetch_related('tags')
     return render(request, 'portfolio/blog.html', {'articles': articles_list})
 
 def events(request):
@@ -42,16 +42,10 @@ def events(request):
     return render(request, 'portfolio/events.html', {'events': events_list})
 
 def videos(request):
-    featured_video = Video.objects.filter(is_featured=True, is_active=True).first()
-    
-    if featured_video:
-        videos_list = Video.objects.filter(is_active=True).exclude(id=featured_video.id)
-    else:
-        videos_list = Video.objects.filter(is_active=True)
-        featured_video = videos_list.first() if videos_list.exists() else None
-        if featured_video:
-            videos_list = videos_list.exclude(id=featured_video.id)
-            
+    base_qs = Video.objects.filter(is_active=True).prefetch_related('tags')
+    featured_video = base_qs.filter(is_featured=True).first() or base_qs.first()
+    videos_list = base_qs.exclude(id=featured_video.id) if featured_video else base_qs.none()
+
     return render(request, 'portfolio/videos.html', {
         'featured_video': featured_video,
         'videos': videos_list

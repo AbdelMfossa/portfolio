@@ -88,3 +88,39 @@ class ClientIpTests(TestCase):
         self.assertEqual(_anonymize_ip('41.202.33.44'), '41.202.0.0')
         self.assertEqual(_anonymize_ip('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2::')
         self.assertEqual(_anonymize_ip('garbage'), '')
+
+
+class PerformanceAndSecurityTests(TestCase):
+    def test_projects_view_has_no_n_plus_one(self):
+        from .models import Project, Tag
+        tags = [Tag.objects.create(name=f'Tag{i}', slug=f'tag{i}') for i in range(4)]
+        for i in range(6):
+            p = Project.objects.create(
+                title=f'Projet {i}', description='Desc', impact='Impact',
+                status='production', is_active=True,
+            )
+            p.tags.set(tags)
+
+        # Avec prefetch_related('tags'), seulement 3 requêtes (tags + projets + prefetch)
+        # quel que soit le nombre de projets (avant : 2N + 2 requêtes).
+        with self.assertNumQueries(3):
+            resp = self.client.get(reverse('projects'), HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp.status_code, 200)
+
+    def test_bot_visit_does_not_create_session(self):
+        from django.contrib.sessions.models import Session
+        Session.objects.all().delete()
+        resp = self.client.get(
+            reverse('home'),
+            HTTP_USER_AGENT='python-requests/2.32.5',
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(Session.objects.count(), 0)
+
+    def test_shortlink_increment_clicks_atomic(self):
+        from shortener.models import ShortLink
+        link = ShortLink.objects.create(short_code='demo', target_url='https://example.com')
+        link.increment_clicks()
+        link.increment_clicks()
+        link.refresh_from_db()
+        self.assertEqual(link.clicks, 2)
