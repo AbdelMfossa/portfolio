@@ -3,10 +3,7 @@ server {
     server_name abdelmfossa.com www.abdelmfossa.com;
     client_max_body_size 20M;
 
-    location = /favicon.ico { 
-        access_log off; 
-        log_not_found off; 
-    }
+    # /favicon.ico est servi par Django/WhiteNoise (redirection 301 vers le fichier statique hashé)
     
     # Nginx sert les fichiers médias ajoutés par l'utilisateur plus tard.
     # Whitenoise s'occupe déjà silencieusement des fichiers statiques.

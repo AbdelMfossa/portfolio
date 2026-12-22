@@ -61,15 +61,13 @@
         }
     </script>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/images/logo abdelmfossa.svg' %}">
-    <link rel="alternate icon" type="image/png" href="{% static 'portfolio/images/logo abdelmfossa.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'portfolio/images/logo abdelmfossa.png' %}">
+    <!-- Favicon (PNG 96x96 multiple de 48px recommandé par Google Search + fallback ICO + Apple Touch) -->
+    <link rel="icon" type="image/png" href="{% static 'portfolio/images/favicon/favicon-96x96.png' %}" sizes="96x96">
+    <link rel="icon" href="{% static 'portfolio/images/favicon/favicon.ico' %}" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'portfolio/images/favicon/apple-touch-icon.png' %}">
     
     <!-- PWA -->
     <meta name="theme-color" content="#2563eb">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AbdelMfossa">
     <link rel="manifest" href="{% static 'portfolio/manifest.json' %}">
 

@@ -17,6 +17,8 @@ VALID_DATA = {
     RECAPTCHA_ENABLED=True,
     RECAPTCHA_SITE_KEY='site-key-test',
     RECAPTCHA_SECRET_KEY='secret-key-test',
+    TELEGRAM_NOTIFICATIONS_ENABLED=False,
+    EMAIL_NOTIFICATIONS_ENABLED=False,
 )
 class ContactRecaptchaTests(TestCase):
     def _post(self, data, google_response=None):
@@ -52,7 +54,11 @@ class ContactRecaptchaTests(TestCase):
         self.assertEqual(post.call_args.kwargs['data']['secret'], 'secret-key-test')
 
 
-@override_settings(RECAPTCHA_ENABLED=False)
+@override_settings(
+    RECAPTCHA_ENABLED=False,
+    TELEGRAM_NOTIFICATIONS_ENABLED=False,
+    EMAIL_NOTIFICATIONS_ENABLED=False,
+)
 class ContactWithoutRecaptchaTests(TestCase):
     def test_form_works_when_recaptcha_disabled(self):
         resp = self.client.post(reverse('contact'), VALID_DATA)

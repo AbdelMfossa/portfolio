@@ -8,19 +8,16 @@
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "/static/portfolio/images/logo abdelmfossa.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "/static/portfolio/images/icon-192.png",
+      "src": "/static/portfolio/images/favicon/web-app-manifest-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "/static/portfolio/images/icon-512.png",
+      "src": "/static/portfolio/images/favicon/web-app-manifest-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
