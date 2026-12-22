@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib import messages
 from django.conf import settings
@@ -34,6 +34,22 @@ def projects(request):
     return render(request, 'portfolio/projects.html', {
         'projects': projects_list,
         'tags': tags
+    })
+
+def project_detail(request, slug):
+    project = get_object_or_404(
+        Project.objects.prefetch_related('tags'),
+        slug=slug,
+        is_active=True,
+    )
+    other_projects = (
+        Project.objects.filter(is_active=True)
+        .exclude(pk=project.pk)
+        .prefetch_related('tags')[:2]
+    )
+    return render(request, 'portfolio/project_detail.html', {
+        'project': project,
+        'other_projects': other_projects,
     })
 
 def blog(request):
@@ -80,6 +96,9 @@ def contact(request):
         'recaptcha_enabled': settings.RECAPTCHA_ENABLED,
         'recaptcha_site_key': settings.RECAPTCHA_SITE_KEY,
     })
+
+def legal(request):
+    return render(request, 'portfolio/legal.html')
 
 def trigger_error(request):
     """Fonction temporaire pour simuler une erreur 500"""

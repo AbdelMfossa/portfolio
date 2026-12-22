@@ -84,10 +84,11 @@ class TagAdmin(TranslationAdmin):
 
 @admin.register(Project)
 class ProjectAdmin(TranslationAdmin):
-    list_display  = ('title', 'status', 'active_badge', 'created_at')
+    list_display  = ('title', 'slug', 'status', 'active_badge', 'created_at')
     list_filter   = ('status', 'is_active', 'tags')
     list_editable = ('status',)
     search_fields = ('title', 'description', 'impact')
+    prepopulated_fields = {'slug': ('title',)}
     filter_horizontal = ('tags',)
     actions = ['activate_selected', 'deactivate_selected']
 

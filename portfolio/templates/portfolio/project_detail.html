@@ -1,0 +1,158 @@
+{% extends 'portfolio/base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ project.title }} | {% trans "Projets" %} — Abdel Aziz Mfossa{% endblock %}
+{% block meta_description %}{{ project.description|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ project.title }} | Abdel Aziz Mfossa{% endblock %}
+{% block og_description %}{{ project.description|truncatechars:180 }}{% endblock %}
+{% block og_image %}{% if project.image %}{{ request.scheme }}://{{ request.get_host }}{{ project.image.url }}{% elif project.image_url %}{{ project.image_url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/og_banner.png' %}?v=2.1{% endif %}{% endblock %}
+
+{% block content %}
+<article class="pt-16 pb-20 bg-slate-50 dark:bg-slate-900/50 transition-colors duration-300">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <!-- Fil d'Ariane -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-8">
+            <a href="{% url 'home' %}" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{% trans "Accueil" %}</a>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <a href="{% url 'projects' %}" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{% trans "Projets" %}</a>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <span class="text-slate-900 dark:text-white font-medium truncate">{{ project.title }}</span>
+        </nav>
+
+        <!-- En-tête du projet -->
+        <header class="mb-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="text-xs font-bold px-3 py-1 {% if project.status == 'production' %}bg-emerald-500/90{% elif project.status == 'poc' %}bg-amber-500/90{% else %}bg-blue-500/90{% endif %} text-white rounded-full">
+                    {{ project.get_status_display }}
+                </span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">
+                    {{ project.created_at|date:"F Y" }}
+                </span>
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">
+                {{ project.title }}
+            </h1>
+
+            <!-- Tags -->
+            {% if project.tags.all %}
+            <div class="flex flex-wrap gap-2">
+                {% for tag in project.tags.all %}
+                <span class="text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full">
+                    {{ tag.name }}
+                </span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </header>
+
+        <!-- Image de couverture -->
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-lg mb-10">
+            <img fetchpriority="high"
+                 src="{% if project.image %}{{ project.image.url }}{% elif project.image_url %}{{ project.image_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
+                 alt="{{ project.title }}"
+                 class="w-full max-h-[460px] object-cover">
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-10 shadow-sm space-y-8">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="{{ project.icon|default:'layers' }}" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "Présentation & Architecture" %}
+                </h2>
+                <div class="text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line text-base">
+                    {{ project.description }}
+                </div>
+            </div>
+
+            {% if project.impact %}
+            <div class="bg-emerald-50/70 dark:bg-emerald-900/20 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-6">
+                <h2 class="text-lg font-bold text-emerald-900 dark:text-emerald-300 mb-2 flex items-center gap-2">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                    {% trans "Impact métier" %}
+                </h2>
+                <p class="text-emerald-800 dark:text-emerald-200 leading-relaxed">
+                    {{ project.impact }}
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- Liens d'action -->
+            <div class="flex flex-wrap items-center gap-4 pt-6 border-t border-slate-100 dark:border-slate-700">
+                {% if project.demo_url %}
+                <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-xl transition-colors shadow-md shadow-blue-600/20">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    {% trans "Voir la démo" %}
+                </a>
+                {% endif %}
+
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white font-semibold px-5 py-3 rounded-xl transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    {% trans "Code source" %}
+                </a>
+                {% endif %}
+
+                {% if project.article_url %}
+                <a href="{{ project.article_url }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-slate-800 dark:text-slate-200 font-semibold px-5 py-3 rounded-xl transition-colors">
+                    <i data-lucide="book-open" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "Lire l'article associé" %}
+                </a>
+                {% endif %}
+
+                <a href="{% url 'contact' %}"
+                   class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline ml-auto">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    {% trans "Un projet similaire ? Discutons-en" %}
+                </a>
+            </div>
+        </div>
+
+        <!-- Autres projets -->
+        {% if other_projects %}
+        <section class="mt-16">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">{% trans "Autres projets" %}</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                {% for item in other_projects %}
+                <a href="{{ item.get_absolute_url }}"
+                   class="group block bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 p-6 transition-all hover:shadow-md">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i data-lucide="{{ item.icon|default:'terminal' }}" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            {{ item.title }}
+                        </h3>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">{{ item.description }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+    </div>
+</article>
+
+<!-- Données structurées JSON-LD pour le projet -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "{{ project.title|escapejs }}",
+  "description": "{{ project.description|truncatechars:200|escapejs }}",
+  "url": "{{ request.scheme }}://{{ request.get_host }}{{ project.get_absolute_url }}",
+  "datePublished": "{{ project.created_at|date:'Y-m-d' }}",
+  "author": {
+    "@type": "Person",
+    "name": "Abdel Aziz Mfossa",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/"
+  }
+}
+</script>
+{% endblock %}

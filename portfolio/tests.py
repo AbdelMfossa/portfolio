@@ -242,3 +242,36 @@ class SeoTests(TestCase):
         resp = self.client.get('/favicon.ico')
         self.assertEqual(resp.status_code, 301)
         self.assertIn('favicon/favicon.ico', resp['Location'])
+
+
+    def test_project_detail_and_sitemap(self):
+        from .models import Project
+        p = Project.objects.create(
+            title='Mon Super Projet',
+            description='Description complète du projet.',
+            impact='Gain de 40% de temps',
+            status='production',
+            is_active=True,
+        )
+        self.assertEqual(p.slug, 'mon-super-projet')
+
+        resp = self.client.get(p.get_absolute_url(), HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Mon Super Projet')
+        self.assertContains(resp, 'hreflang="en" href="http://testserver/en/projects/mon-super-projet/"')
+        self.assertContains(resp, '"@type": "CreativeWork"')
+
+        sitemap_resp = self.client.get('/sitemap.xml')
+        self.assertContains(sitemap_resp, '/projects/mon-super-projet/')
+        self.assertContains(sitemap_resp, '/en/projects/mon-super-projet/')
+
+    def test_legal_page_and_static_tailwind(self):
+        resp_fr = self.client.get('/legal/', HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp_fr.status_code, 200)
+        self.assertContains(resp_fr, 'Mentions légales')
+        self.assertContains(resp_fr, 'portfolio/css/tailwind.css')
+        self.assertNotContains(resp_fr, 'cdn.tailwindcss.com')
+
+        resp_en = self.client.get('/en/legal/', HTTP_USER_AGENT='python-requests/2.32.5')
+        self.assertEqual(resp_en.status_code, 200)
+        self.assertContains(resp_en, 'Legal Notice & Privacy Policy')

@@ -19,7 +19,7 @@ This dynamic website is built with **Django** and **Tailwind CSS**, designed to 
 ## Tech Stack
 
 *   **Backend:** Python 3.11, Django 5.2
-*   **Frontend:** HTML5, Tailwind CSS (via CDN), Lucide Icons
+*   **Frontend:** HTML5, Tailwind CSS (static compiled build), Lucide Icons
 *   **Anti-spam:** Google reCAPTCHA v2 Invisible
 *   **Database:** MySQL 8 (via PyMySQL) — SQLite still supported with `DB_ENGINE=sqlite`
 *   **Deployment:** Gunicorn, Nginx, Systemd, Whitenoise (Static Files)

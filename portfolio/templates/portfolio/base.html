@@ -30,28 +30,19 @@
     {% language 'fr' %}<link rel="alternate" hreflang="fr" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">
     <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
     {% language 'en' %}<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
+    {% elif request.resolver_match and request.resolver_match.url_name == 'project_detail' and project %}
+    {% language 'fr' %}<link rel="alternate" hreflang="fr" href="{{ request.scheme }}://{{ request.get_host }}{% url 'project_detail' slug=project.slug %}">
+    <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% url 'project_detail' slug=project.slug %}">{% endlanguage %}
+    {% language 'en' %}<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% url 'project_detail' slug=project.slug %}">{% endlanguage %}
     {% endif %}
     <link rel="alternate" type="application/rss+xml" title="Abdel Aziz Mfossa - RSS Feed" href="{% url 'article_feed' %}">
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS compilé statiquement (remplace le Play CDN pour de meilleures performances) -->
+    <link rel="stylesheet" href="{% static 'portfolio/css/tailwind.css' %}">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Configuration Tailwind (Optionnel pour customiser) -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 

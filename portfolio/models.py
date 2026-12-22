@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 from django.utils.text import slugify
@@ -77,6 +78,7 @@ class Project(models.Model):
     )
     
     title = models.CharField(max_length=200, verbose_name="Titre du projet")
+    slug = models.SlugField(max_length=220, unique=True, blank=True, verbose_name="Slug (URL)")
     description = models.TextField(verbose_name="Description détaillée")
     impact = models.CharField(max_length=255, blank=True, null=True, verbose_name="Impact métier")
     
@@ -102,7 +104,18 @@ class Project(models.Model):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse('project_detail', kwargs={'slug': self.slug})
+
     def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title)[:200] or 'projet'
+            candidate = base
+            i = 2
+            while Project.objects.filter(slug=candidate).exclude(pk=self.pk).exists():
+                candidate = f"{base}-{i}"
+                i += 1
+            self.slug = candidate
         super().save(*args, **kwargs)
         if self.image:
             try:

@@ -1,0 +1,82 @@
+{% extends 'portfolio/base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Mentions légales & Confidentialité | Abdel Aziz Mfossa" %}{% endblock %}
+{% block meta_description %}{% trans "Mentions légales, politique de confidentialité, gestion du formulaire de contact, reCAPTCHA et mesure d'audience du portfolio d'Abdel Aziz Mfossa." %}{% endblock %}
+{% block og_title %}{% trans "Mentions légales & Confidentialité | Abdel Aziz Mfossa" %}{% endblock %}
+{% block og_description %}{% trans "Transparence sur l'éditeur du site, la protection des données personnelles, Google reCAPTCHA et les statistiques de visite." %}{% endblock %}
+
+{% block content %}
+<section class="pt-20 pb-20 bg-slate-50 dark:bg-slate-900/50 transition-colors duration-300 min-h-screen">
+    <div class="max-w-3xl mx-auto px-4">
+
+        <header class="mb-12">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+                {% trans "Mentions légales & Confidentialité" %}
+            </h1>
+            <p class="text-slate-600 dark:text-slate-400 text-sm">
+                {% trans "Transparence sur l'éditeur du site et l'utilisation de vos données personnelles." %}
+            </p>
+        </header>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-10 space-y-8 shadow-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "1. Éditeur du site" %}
+                </h2>
+                <p>
+                    {% trans "Ce site personnel (abdelmfossa.com) est édité par Abdel Aziz Mfossa, Ingénieur Google Workspace & Consultant Cloud, basé à Yaoundé, Cameroun." %}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "2. Formulaire de contact" %}
+                </h2>
+                <p>
+                    {% trans "Les informations saisies dans le formulaire de contact (nom, adresse email, sujet et message) sont utilisées uniquement pour répondre à votre demande. Elles ne sont jamais vendues ni partagées à des fins commerciales." %}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "3. Protection anti-spam (Google reCAPTCHA)" %}
+                </h2>
+                <p>
+                    {% trans "Le formulaire de contact est protégé par Google reCAPTCHA v2 Invisible afin de bloquer les envois automatisés par des robots. L'utilisation de reCAPTCHA est soumise aux" %}
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">{% trans "Règles de confidentialité" %}</a>
+                    {% trans "et aux" %}
+                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">{% trans "Conditions d'utilisation" %}</a>
+                    {% trans "de Google." %}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "4. Statistiques de visite & Cookies" %}
+                </h2>
+                <p>
+                    {% trans "Ce site utilise un compteur de visites interne minimal (pages consultées, pays approximatif, navigateur et type d'appareil) sans aucun cookie publicitaire ni suivi inter-sites. Seuls des cookies techniques strictement nécessaires (préférence de langue, protection CSRF et session) sont utilisés." %}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    {% trans "5. Vos droits" %}
+                </h2>
+                <p>
+                    {% trans "Vous pouvez demander l'accès, la rectification ou la suppression de tout message envoyé via le formulaire en utilisant la" %}
+                    <a href="{% url 'contact' %}" class="text-blue-600 dark:text-blue-400 hover:underline">{% trans "page de contact" %}</a>.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

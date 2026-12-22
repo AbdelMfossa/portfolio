@@ -331,7 +331,7 @@
                             </div>
                             <h3
                                 class="text-lg font-bold mb-2 text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                {{ project.title }}</h3>
+                                <a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
                             <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 flex-grow transition-colors">
                                 {{ project.description }}
                             </p>

@@ -44,7 +44,7 @@
             <article data-tags="{% for tag in project.tags.all %}{{ tag.slug }} {% endfor %}"
                 class="project-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl dark:shadow-none transition-all duration-300 flex flex-col overflow-hidden group">
                 <!-- Image de couverture -->
-                <div class="h-56 relative overflow-hidden bg-slate-100 dark:bg-slate-700">
+                <a href="{{ project.get_absolute_url }}" class="block h-56 relative overflow-hidden bg-slate-100 dark:bg-slate-700">
                     <img loading="lazy" src="{% if project.image %}{{ project.image.url }}{% elif project.image_url %}{{ project.image_url }}{% else %}{% static 'portfolio/images/og_banner.png' %}{% endif %}"
                         alt="{{ project.title }}"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
@@ -57,7 +57,7 @@
                             {{ project.get_status_display }}
                         </span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Contenu -->
                 <div class="p-6 md:p-8 pt-0 md:pt-0 flex-grow flex flex-col relative z-20">
@@ -67,7 +67,9 @@
                         <i data-lucide="{{ project.icon }}" class="w-7 h-7"></i>
                     </div>
 
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 transition-colors">{{ project.title }}</h2>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 transition-colors">
+                        <a href="{{ project.get_absolute_url }}" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ project.title }}</a>
+                    </h2>
 
                     <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed transition-colors">
                         {{ project.description }}
@@ -106,12 +108,10 @@
                         </a>
                         {% endif %}
 
-                        {% if project.article_url %}
-                        <a href="{{ project.article_url }}" rel="noopener noreferrer" target="_blank"
-                            class="flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors ml-auto">
-                            {% trans "Lire" %} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <a href="{{ project.get_absolute_url }}"
+                            class="flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors ml-auto">
+                            {% trans "Voir les détails" %} <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        {% endif %}
                     </div>
                 </div>
             </article>

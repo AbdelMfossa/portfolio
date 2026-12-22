@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:24+0000\n"
+"POT-Creation-Date: 2026-12-22 15:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,35 +50,35 @@ msgstr "The subject of your message"
 msgid "Comment puis-je vous aider ?"
 msgstr "How can I help you?"
 
-#: portfolio/models.py:323 portfolio/templates/portfolio/contact.html:52
+#: portfolio/models.py:336 portfolio/templates/portfolio/contact.html:52
 msgid "Nom complet"
 msgstr "Full name"
 
-#: portfolio/models.py:324
+#: portfolio/models.py:337
 msgid "Adresse email"
 msgstr "Email address"
 
-#: portfolio/models.py:325 portfolio/templates/portfolio/contact.html:72
+#: portfolio/models.py:338 portfolio/templates/portfolio/contact.html:72
 msgid "Sujet"
 msgstr "Subject"
 
-#: portfolio/models.py:326 portfolio/templates/portfolio/contact.html:82
+#: portfolio/models.py:339 portfolio/templates/portfolio/contact.html:82
 msgid "Message"
 msgstr "Message"
 
-#: portfolio/models.py:327
+#: portfolio/models.py:340
 msgid "Date de réception"
 msgstr "Reception date"
 
-#: portfolio/models.py:328
+#: portfolio/models.py:341
 msgid "Message lu"
 msgstr "Message read"
 
-#: portfolio/models.py:331
+#: portfolio/models.py:344
 msgid "Message de contact"
 msgstr "Contact Message"
 
-#: portfolio/models.py:332
+#: portfolio/models.py:345
 msgid "Messages de contact"
 msgstr "Contact Messages"
 
@@ -106,11 +106,7 @@ msgstr ""
 "automation consultant. Discover my Cloud solutions, Apps Script scripts and "
 "tech projects."
 
-#: portfolio/templates/portfolio/base.html:95
-#| msgid ""
-#| "Explorez le portfolio d'Abdel Aziz Mfossa : Ingénieur Google Workspace "
-#| "certifié, expert en automatisation de processus et conférencier passionné "
-#| "par l'innovation Cloud."
+#: portfolio/templates/portfolio/base.html:99
 msgid ""
 "Ingénieur Google Workspace certifié, expert en automatisation de processus "
 "et Lead du GDG Yaoundé."
@@ -425,7 +421,8 @@ msgid "Projets Clés"
 msgstr "Key Projects"
 
 #: portfolio/templates/portfolio/index.html:350
-#: portfolio/templates/portfolio/projects.html:98
+#: portfolio/templates/portfolio/project_detail.html:96
+#: portfolio/templates/portfolio/projects.html:100
 msgid "Code source"
 msgstr "Source code"
 
@@ -523,6 +520,129 @@ msgstr "No certifications available at the moment."
 msgid "Voir toutes mes certifications sur Google Skills"
 msgstr "View all my certifications on Google Skills"
 
+#: portfolio/templates/portfolio/legal.html:4
+#: portfolio/templates/portfolio/legal.html:6
+#| msgid "Mes Vidéos & Tutoriels | Abdel Aziz Mfossa"
+msgid "Mentions légales & Confidentialité | Abdel Aziz Mfossa"
+msgstr "Legal Notice & Privacy Policy | Abdel Aziz Mfossa"
+
+#: portfolio/templates/portfolio/legal.html:5
+msgid ""
+"Mentions légales, politique de confidentialité, gestion du formulaire de "
+"contact, reCAPTCHA et mesure d'audience du portfolio d'Abdel Aziz Mfossa."
+msgstr ""
+"Legal notice, privacy policy, contact form data handling, reCAPTCHA, and "
+"visitor analytics for Abdel Aziz Mfossa's portfolio."
+
+#: portfolio/templates/portfolio/legal.html:7
+msgid ""
+"Transparence sur l'éditeur du site, la protection des données personnelles, "
+"Google reCAPTCHA et les statistiques de visite."
+msgstr ""
+"Transparency on the site publisher, personal data protection, Google "
+"reCAPTCHA, and visitor analytics."
+
+#: portfolio/templates/portfolio/legal.html:15
+msgid "Mentions légales & Confidentialité"
+msgstr "Legal Notice & Privacy Policy"
+
+#: portfolio/templates/portfolio/legal.html:18
+msgid ""
+"Transparence sur l'éditeur du site et l'utilisation de vos données "
+"personnelles."
+msgstr ""
+"Transparency on the site publisher and how your personal data is used."
+
+#: portfolio/templates/portfolio/legal.html:27
+msgid "1. Éditeur du site"
+msgstr "1. Site Publisher"
+
+#: portfolio/templates/portfolio/legal.html:30
+msgid ""
+"Ce site personnel (abdelmfossa.com) est édité par Abdel Aziz Mfossa, "
+"Ingénieur Google Workspace & Consultant Cloud, basé à Yaoundé, Cameroun."
+msgstr ""
+"This personal website (abdelmfossa.com) is published by Abdel Aziz Mfossa, "
+"Google Workspace Engineer & Cloud Consultant, based in Yaoundé, Cameroon."
+
+#: portfolio/templates/portfolio/legal.html:37
+#| msgid "Remplir un formulaire de contact"
+msgid "2. Formulaire de contact"
+msgstr "2. Contact Form"
+
+#: portfolio/templates/portfolio/legal.html:40
+msgid ""
+"Les informations saisies dans le formulaire de contact (nom, adresse email, "
+"sujet et message) sont utilisées uniquement pour répondre à votre demande. "
+"Elles ne sont jamais vendues ni partagées à des fins commerciales."
+msgstr ""
+"Information submitted through the contact form (name, email address, "
+"subject, and message) is used solely to respond to your inquiry. It is never"
+" sold or shared for commercial purposes."
+
+#: portfolio/templates/portfolio/legal.html:47
+msgid "3. Protection anti-spam (Google reCAPTCHA)"
+msgstr "3. Anti-Spam Protection (Google reCAPTCHA)"
+
+#: portfolio/templates/portfolio/legal.html:50
+msgid ""
+"Le formulaire de contact est protégé par Google reCAPTCHA v2 Invisible afin "
+"de bloquer les envois automatisés par des robots. L'utilisation de reCAPTCHA"
+" est soumise aux"
+msgstr ""
+"The contact form is protected by Google reCAPTCHA v2 Invisible to block "
+"automated bot submissions. Use of reCAPTCHA is subject to Google's"
+
+#: portfolio/templates/portfolio/legal.html:51
+msgid "Règles de confidentialité"
+msgstr "Privacy Policy"
+
+#: portfolio/templates/portfolio/legal.html:52
+msgid "et aux"
+msgstr "and"
+
+#: portfolio/templates/portfolio/legal.html:53
+msgid "Conditions d'utilisation"
+msgstr "Terms of Service"
+
+#: portfolio/templates/portfolio/legal.html:54
+msgid "de Google."
+msgstr "."
+
+#: portfolio/templates/portfolio/legal.html:61
+msgid "4. Statistiques de visite & Cookies"
+msgstr "4. Visitor Statistics & Cookies"
+
+#: portfolio/templates/portfolio/legal.html:64
+msgid ""
+"Ce site utilise un compteur de visites interne minimal (pages consultées, "
+"pays approximatif, navigateur et type d'appareil) sans aucun cookie "
+"publicitaire ni suivi inter-sites. Seuls des cookies techniques strictement "
+"nécessaires (préférence de langue, protection CSRF et session) sont "
+"utilisés."
+msgstr ""
+"This site uses a minimal internal visit counter (pages viewed, approximate "
+"country, browser, and device type) with no advertising cookies or cross-site"
+" tracking. Only strictly necessary technical cookies (language preference, "
+"CSRF protection, and session) are used."
+
+#: portfolio/templates/portfolio/legal.html:71
+msgid "5. Vos droits"
+msgstr "5. Your Rights"
+
+#: portfolio/templates/portfolio/legal.html:74
+msgid ""
+"Vous pouvez demander l'accès, la rectification ou la suppression de tout "
+"message envoyé via le formulaire en utilisant la"
+msgstr ""
+"You may request access to, correction, or deletion of any message sent "
+"through the form using the"
+
+#: portfolio/templates/portfolio/legal.html:75
+#| msgid "Message de contact"
+msgid "page de contact"
+msgstr "contact page"
+
 #: portfolio/templates/portfolio/partials/footer.html:5
 msgid "Prêt à optimiser vos processus ?"
 msgstr "Ready to optimize your processes?"
@@ -547,25 +667,32 @@ msgstr "Fill out a contact form"
 msgid "Tous droits réservés."
 msgstr "All rights reserved."
 
-#: portfolio/templates/portfolio/partials/footer.html:37
+#: portfolio/templates/portfolio/partials/footer.html:30
+msgid "Confidentialité & Mentions légales"
+msgstr "Privacy & Legal Notice"
+
+#: portfolio/templates/portfolio/partials/footer.html:41
 msgid "pays"
 msgstr "countries"
 
-#: portfolio/templates/portfolio/partials/footer.html:40
+#: portfolio/templates/portfolio/partials/footer.html:44
 msgid "1 visiteur parcourant plusieurs pages = 1 visite (session)"
 msgstr "1 visitor browsing multiple pages = 1 visit (session)"
 
-#: portfolio/templates/portfolio/partials/footer.html:48
+#: portfolio/templates/portfolio/partials/footer.html:52
 msgid "visites"
 msgstr "visits"
 
 #: portfolio/templates/portfolio/partials/navbar.html:15
 #: portfolio/templates/portfolio/partials/navbar.html:79
+#: portfolio/templates/portfolio/project_detail.html:16
 msgid "Accueil"
 msgstr "Home"
 
 #: portfolio/templates/portfolio/partials/navbar.html:17
 #: portfolio/templates/portfolio/partials/navbar.html:81
+#: portfolio/templates/portfolio/project_detail.html:4
+#: portfolio/templates/portfolio/project_detail.html:18
 msgid "Projets"
 msgstr "Projects"
 
@@ -588,6 +715,34 @@ msgstr "Videos"
 #: portfolio/templates/portfolio/partials/navbar.html:88
 msgid "Me contacter"
 msgstr "Contact Me"
+
+#: portfolio/templates/portfolio/project_detail.html:63
+msgid "Présentation & Architecture"
+msgstr "Overview & Architecture"
+
+#: portfolio/templates/portfolio/project_detail.html:74
+#: portfolio/templates/portfolio/projects.html:82
+msgid "Impact métier"
+msgstr "Business impact"
+
+#: portfolio/templates/portfolio/project_detail.html:88
+#: portfolio/templates/portfolio/projects.html:107
+msgid "Voir la démo"
+msgstr "View demo"
+
+#: portfolio/templates/portfolio/project_detail.html:104
+#| msgid "Voir l'article"
+msgid "Lire l'article associé"
+msgstr "Read related article"
+
+#: portfolio/templates/portfolio/project_detail.html:111
+msgid "Un projet similaire ? Discutons-en"
+msgstr "Have a similar project? Let's talk"
+
+#: portfolio/templates/portfolio/project_detail.html:119
+#| msgid "Voir mes projets"
+msgid "Autres projets"
+msgstr "Other projects"
 
 #: portfolio/templates/portfolio/projects.html:4
 #: portfolio/templates/portfolio/projects.html:6
@@ -635,17 +790,10 @@ msgstr ""
 msgid "Tous"
 msgstr "All"
 
-#: portfolio/templates/portfolio/projects.html:80
-msgid "Impact métier"
-msgstr "Business impact"
-
-#: portfolio/templates/portfolio/projects.html:105
-msgid "Voir la démo"
-msgstr "View demo"
-
-#: portfolio/templates/portfolio/projects.html:112
-msgid "Lire"
-msgstr "Read"
+#: portfolio/templates/portfolio/projects.html:113
+#| msgid "Voir les photos"
+msgid "Voir les détails"
+msgstr "View details"
 
 #: portfolio/templates/portfolio/projects.html:120
 msgid "Aucun projet trouvé."
@@ -722,11 +870,11 @@ msgstr "Most popular"
 msgid "Aucune vidéo n'est listé pour le moment."
 msgstr "No video is listed at the moment."
 
-#: portfolio/views.py:68
+#: portfolio/views.py:84
 msgid "Merci ! Votre message a été envoyé avec succès."
 msgstr "Thank you! Your message has been sent successfully."
 
-#: portfolio/views.py:74
+#: portfolio/views.py:90
 msgid "Une erreur est survenue. Veuillez vérifier les champs du formulaire."
 msgstr "An error occurred. Please check the form fields."
 

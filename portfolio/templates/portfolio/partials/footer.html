@@ -23,8 +23,12 @@
 
         <div
             class="border-t border-slate-800 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-            <div>
-                &copy; 2026 Abdel Aziz MFOSSA. {% trans "Tous droits réservés." %}
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <span>&copy; 2026 Abdel Aziz MFOSSA. {% trans "Tous droits réservés." %}</span>
+                <span class="hidden sm:inline text-slate-700">&bull;</span>
+                <a href="{% url 'legal' %}" class="hover:text-slate-300 transition-colors underline-offset-4 hover:underline">
+                    {% trans "Confidentialité & Mentions légales" %}
+                </a>
             </div>
 
             <!-- 📊 Badge Visiteurs -->
@@ -61,7 +65,7 @@
                         class="w-5 h-5"></i></a>
                 <a href="https://twitter.com/AbdelMfossa" aria-label="Compte Twitter" class="hover:text-blue-400"><i data-lucide="twitter"
                         class="w-5 h-5"></i></a>
-                <a href="http://medium.com/@abdelmfossa" aria-label="Articles Medium" class="hover:text-white"><i data-lucide="book-open"
+                <a href="https://medium.com/@abdelmfossa" aria-label="Articles Medium" class="hover:text-white"><i data-lucide="book-open"
                         class="w-5 h-5"></i></a>
             </div>
         </div>
