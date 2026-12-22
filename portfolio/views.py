@@ -2,7 +2,9 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
 from django.conf import settings
+from django.urls import reverse
 from .forms import ContactForm
+from .notifications import notify_new_contact
 from .utils import get_client_ip
 from .models import Tag, Project, Article, Event, Video, Certification, Skill, Experience
 
@@ -55,7 +57,13 @@ def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST, remote_ip=get_client_ip(request))
         if form.is_valid():
-            form.save()
+            contact_msg = form.save()
+            # Lien direct vers le message dans l'admin (construit de façon synchrone
+            # tant que `request` est actif, puis passé au pool de notifications)
+            admin_url = request.build_absolute_uri(
+                reverse('admin:portfolio_contactmessage_change', args=[contact_msg.pk])
+            )
+            notify_new_contact(contact_msg, admin_url=admin_url)
             messages.success(request, "Merci ! Votre message a été envoyé avec succès.")
             return redirect('contact')
         else:

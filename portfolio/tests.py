@@ -124,3 +124,82 @@ class PerformanceAndSecurityTests(TestCase):
         link.increment_clicks()
         link.refresh_from_db()
         self.assertEqual(link.clicks, 2)
+
+
+class ContactNotificationTests(TestCase):
+    @override_settings(
+        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+        EMAIL_NOTIFICATIONS_ENABLED=True,
+        DEFAULT_FROM_EMAIL='owner@gmail.com',
+        CONTACT_NOTIFICATION_EMAIL='owner@gmail.com',
+        TELEGRAM_NOTIFICATIONS_ENABLED=True,
+        TELEGRAM_BOT_TOKEN='123:TEST-TOKEN',
+        TELEGRAM_CHAT_ID='999888',
+    )
+    def test_telegram_and_email_are_sent_safely(self):
+        from django.core import mail
+        from .notifications import _dispatch_notifications
+
+        with mock.patch('portfolio.notifications.requests.post') as post:
+            post.return_value.raise_for_status.return_value = None
+            _dispatch_notifications(
+                name='Alice <script>',
+                email='alice@example.com',
+                subject='Projet Cloud',
+                message='Bonjour <b>Abdel</b> !',
+                admin_url='https://abdelmfossa.com/secret/portfolio/contactmessage/1/change/',
+            )
+
+        # 1) Vérification Telegram : HTML échappé + timeout défini
+        post.assert_called_once()
+        tg_url = post.call_args.args[0]
+        tg_payload = post.call_args.kwargs['json']
+        self.assertIn('123:TEST-TOKEN/sendMessage', tg_url)
+        self.assertEqual(tg_payload['chat_id'], '999888')
+        self.assertEqual(tg_payload['parse_mode'], 'HTML')
+        self.assertIn('Alice &lt;script&gt;', tg_payload['text'])
+        self.assertIn('&lt;b&gt;Abdel&lt;/b&gt;', tg_payload['text'])
+        self.assertEqual(post.call_args.kwargs['timeout'], 5)
+
+        # 2) Vérification Email : From = propriétaire, Reply-To = visiteur
+        self.assertEqual(len(mail.outbox), 1)
+        sent = mail.outbox[0]
+        self.assertEqual(sent.from_email, 'owner@gmail.com')
+        self.assertEqual(sent.to, ['owner@gmail.com'])
+        self.assertEqual(sent.reply_to, ['alice@example.com'])
+        self.assertEqual(sent.subject, '[Portfolio] Projet Cloud')
+        self.assertIn('https://abdelmfossa.com/secret/portfolio/contactmessage/1/change/', sent.body)
+
+    @override_settings(
+        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+        EMAIL_NOTIFICATIONS_ENABLED=True,
+        DEFAULT_FROM_EMAIL='owner@gmail.com',
+        CONTACT_NOTIFICATION_EMAIL='owner@gmail.com',
+        TELEGRAM_NOTIFICATIONS_ENABLED=True,
+        TELEGRAM_BOT_TOKEN='123:TEST-TOKEN',
+        TELEGRAM_CHAT_ID='999888',
+    )
+    def test_telegram_failure_does_not_block_email(self):
+        import requests
+        from django.core import mail
+        from .notifications import _dispatch_notifications
+
+        with mock.patch('portfolio.notifications.requests.post', side_effect=requests.Timeout('timeout')):
+            _dispatch_notifications('Bob', 'bob@example.com', 'Test', 'Message')
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].reply_to, ['bob@example.com'])
+
+    @override_settings(
+        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+        EMAIL_NOTIFICATIONS_ENABLED=False,
+        TELEGRAM_NOTIFICATIONS_ENABLED=False,
+    )
+    def test_disabled_channels_do_nothing(self):
+        from django.core import mail
+        from .notifications import _dispatch_notifications
+
+        with mock.patch('portfolio.notifications.requests.post') as post:
+            _dispatch_notifications('Bob', 'bob@example.com', 'Test', 'Message')
+        post.assert_not_called()
+        self.assertEqual(len(mail.outbox), 0)

@@ -174,3 +174,32 @@ Les messages conservés (prospection commerciale, vrais contacts) sont listés p
 ## 6. IP des visiteurs
 
 Django lit l'IP réelle dans l'en-tête `X-Real-IP`, défini par Nginx via `include proxy_params` (voir `abdelmfossa.com`). `X-Forwarded-For` est volontairement ignoré car falsifiable par le client. Si tu modifies la config Nginx, garde `include proxy_params;` dans le bloc `location /`.
+
+
+---
+
+## 7. Notifications de contact (Telegram + Gmail SMTP)
+
+À chaque message valide (après reCAPTCHA), le serveur envoie en arrière-plan une notification Telegram et un email avec `Reply-To` sur l'adresse du visiteur (`portfolio/notifications.py`). Chaque canal s'active automatiquement dès que ses variables `.env` sont remplies :
+
+```env
+# Email SMTP Gmail (mot de passe d'application, PAS le mot de passe du compte)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=ton-email@gmail.com
+EMAIL_HOST_PASSWORD=xxxx xxxx xxxx xxxx
+CONTACT_NOTIFICATION_EMAIL=ton-email@gmail.com
+
+# Bot Telegram
+TELEGRAM_BOT_TOKEN=123456789:AA...
+TELEGRAM_CHAT_ID=123456789
+```
+
+### Obtenir les identifiants
+- **Gmail / Google Workspace** : active la validation en 2 étapes sur ton compte Google, puis va dans *Compte Google → Sécurité → Mots de passe des applications* pour générer un mot de passe dédié « Portfolio ».
+- **Telegram** :
+  1. Envoie `/newbot` à `@BotFather` pour obtenir `TELEGRAM_BOT_TOKEN`.
+  2. Démarre une conversation avec ton nouveau bot (clique sur *Démarrer*), puis récupère ton `TELEGRAM_CHAT_ID` via `@userinfobot` (ou en ouvrant `https://api.telegram.org/bot<TOKEN>/getUpdates`).
+
+Après modification du `.env`, redémarre Gunicorn (`sudo systemctl restart gunicorn_portfolio`).
