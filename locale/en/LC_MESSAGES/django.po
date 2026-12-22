@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-17 07:15+0000\n"
+"POT-Creation-Date: 2026-12-22 15:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: config/settings.py:130
+#: config/settings.py:161
 msgid "French"
 msgstr "French"
 
-#: config/settings.py:131
+#: config/settings.py:162
 msgid "English"
 msgstr "English"
 
@@ -34,81 +34,79 @@ msgstr "Abdel Aziz Mfossa - Articles & Tutorials"
 msgid "Les derniers articles sur Google Workspace, l'automatisation et l'IA."
 msgstr "The latest articles on Google Workspace, automation and AI."
 
-#: portfolio/forms.py:12
+#: portfolio/forms.py:45
+msgid "La vérification anti-robot a échoué. Veuillez réessayer."
+msgstr "Anti-bot verification failed. Please try again."
+
+#: portfolio/forms.py:56
 msgid "Votre nom complet"
 msgstr "Your full name"
 
-#: portfolio/forms.py:20
+#: portfolio/forms.py:64
 msgid "Le sujet de votre message"
 msgstr "The subject of your message"
 
-#: portfolio/forms.py:24
+#: portfolio/forms.py:68
 msgid "Comment puis-je vous aider ?"
 msgstr "How can I help you?"
 
-#: portfolio/models.py:319 portfolio/templates/portfolio/contact.html:52
+#: portfolio/models.py:323 portfolio/templates/portfolio/contact.html:52
 msgid "Nom complet"
 msgstr "Full name"
 
-#: portfolio/models.py:320
+#: portfolio/models.py:324
 msgid "Adresse email"
 msgstr "Email address"
 
-#: portfolio/models.py:321 portfolio/templates/portfolio/contact.html:72
+#: portfolio/models.py:325 portfolio/templates/portfolio/contact.html:72
 msgid "Sujet"
 msgstr "Subject"
 
-#: portfolio/models.py:322 portfolio/templates/portfolio/contact.html:82
+#: portfolio/models.py:326 portfolio/templates/portfolio/contact.html:82
 msgid "Message"
 msgstr "Message"
 
-#: portfolio/models.py:323
+#: portfolio/models.py:327
 msgid "Date de réception"
 msgstr "Reception date"
 
-#: portfolio/models.py:324
+#: portfolio/models.py:328
 msgid "Message lu"
 msgstr "Message read"
 
-#: portfolio/models.py:327
+#: portfolio/models.py:331
 msgid "Message de contact"
 msgstr "Contact Message"
 
-#: portfolio/models.py:328
+#: portfolio/models.py:332
 msgid "Messages de contact"
 msgstr "Contact Messages"
 
 #: portfolio/templates/portfolio/base.html:9
 msgid ""
 "Découvrez le portfolio d'Abdel Aziz Mfossa, Ingénieur Google Workspace "
-"certifié et expert en automatisation. Solutions Cloud, scripts sur mesure et "
-"expertise transformation digitale."
+"certifié et expert en automatisation. Solutions Cloud, scripts sur mesure et"
+" expertise transformation digitale."
 msgstr ""
 "Discover the portfolio of Abdel Aziz Mfossa, certified Google Workspace "
-"Engineer and automation expert. Cloud solutions, custom scripts, and digital "
-"transformation expertise."
+"Engineer and automation expert. Cloud solutions, custom scripts, and digital"
+" transformation expertise."
 
 #: portfolio/templates/portfolio/base.html:13
-#: portfolio/templates/portfolio/base.html:26
 msgid "Abdel Aziz Mfossa | Portfolio"
 msgstr "Abdel Aziz Mfossa | Portfolio"
 
 #: portfolio/templates/portfolio/base.html:14
 msgid ""
 "Portfolio d'Abdel Aziz Mfossa, Ingénieur Google Workspace et consultant "
-"expert en automatisation. Découvrez mes solutions Cloud, scripts Apps Script "
-"et projets tech."
+"expert en automatisation. Découvrez mes solutions Cloud, scripts Apps Script"
+" et projets tech."
 msgstr ""
 "Portfolio of Abdel Aziz Mfossa, Google Workspace Engineer and expert "
 "automation consultant. Discover my Cloud solutions, Apps Script scripts and "
 "tech projects."
 
-#: portfolio/templates/portfolio/base.html:27
-msgid "Ingénieur Google Workspace & Transformateur Digital."
-msgstr "Google Workspace Engineer & Digital Transformer."
-
-#: portfolio/templates/portfolio/base.html:94
-#, fuzzy
+#: portfolio/templates/portfolio/base.html:95
 #| msgid ""
 #| "Explorez le portfolio d'Abdel Aziz Mfossa : Ingénieur Google Workspace "
 #| "certifié, expert en automatisation de processus et conférencier passionné "
@@ -117,9 +115,8 @@ msgid ""
 "Ingénieur Google Workspace certifié, expert en automatisation de processus "
 "et Lead du GDG Yaoundé."
 msgstr ""
-"Explore the portfolio of Abdel Aziz Mfossa: Certified Google Workspace "
-"Engineer, process automation expert, and speaker passionate about Cloud "
-"innovation."
+"Certified Google Workspace Engineer, process automation expert, and Lead of "
+"GDG Yaoundé."
 
 #: portfolio/templates/portfolio/blog.html:4
 #: portfolio/templates/portfolio/blog.html:6
@@ -147,11 +144,11 @@ msgstr ""
 #: portfolio/templates/portfolio/blog.html:13
 msgid ""
 "Articles & <span\n"
-"                class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300\">Tutoriels</span>"
+"                class=\"text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300\">Tutoriels</span>"
 msgstr ""
-"Articles & <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300\">Tutorials</span>"
+"Articles & <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
+"from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-"
+"cyan-300\">Tutorials</span>"
 
 #: portfolio/templates/portfolio/blog.html:17
 msgid ""
@@ -159,8 +156,8 @@ msgid ""
 "réflexions sur l'écosystème Google, l'automatisation et l'intelligence "
 "artificielle sur Medium."
 msgstr ""
-"I regularly share my discoveries, my code tips and my thoughts on the Google "
-"ecosystem, automation and artificial intelligence on Medium."
+"I regularly share my discoveries, my code tips and my thoughts on the Google"
+" ecosystem, automation and artificial intelligence on Medium."
 
 #: portfolio/templates/portfolio/blog.html:24
 msgid "S'abonner sur Medium"
@@ -204,8 +201,8 @@ msgid ""
 "Travaillons <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
 "from-blue-600 to-indigo-600\">ensemble</span>"
 msgstr ""
-"Let's work <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-600 to-indigo-600\">together</span>"
+"Let's work <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
+"from-blue-600 to-indigo-600\">together</span>"
 
 #: portfolio/templates/portfolio/contact.html:15
 msgid ""
@@ -223,17 +220,23 @@ msgstr "Leave me a message"
 msgid "Je m'efforce de répondre à toutes les requêtes dans un délai rapide."
 msgstr "I strive to respond to all inquiries in a timely manner."
 
-#: portfolio/templates/portfolio/contact.html:93
+#: portfolio/templates/portfolio/contact.html:102
 msgid "Envoyer le message"
-msgstr ""
+msgstr "Send message"
 
-#: portfolio/templates/portfolio/contact.html:108
+#: portfolio/templates/portfolio/contact.html:117
 msgid "Réserver un call"
 msgstr "Book a call"
 
-#: portfolio/templates/portfolio/contact.html:109
+#: portfolio/templates/portfolio/contact.html:118
 msgid "Discutons de vive voix de votre projet."
 msgstr "Let's discuss your project live."
+
+#: portfolio/templates/portfolio/contact.html:138
+msgid ""
+"La vérification anti-robot n'est pas encore prête. Veuillez réessayer dans "
+"un instant."
+msgstr "Anti-bot verification is not ready yet. Please try again in a moment."
 
 #: portfolio/templates/portfolio/events.html:4
 #: portfolio/templates/portfolio/events.html:6
@@ -255,8 +258,8 @@ msgid ""
 "sur l'IA, événements Google Developers et mentorat au sein de l'écosystème "
 "tech local."
 msgstr ""
-"Follow my journey as a speaker and tech organizer: conferences on AI, Google "
-"Developers events, and mentoring within the local tech ecosystem."
+"Follow my journey as a speaker and tech organizer: conferences on AI, Google"
+" Developers events, and mentoring within the local tech ecosystem."
 
 #: portfolio/templates/portfolio/events.html:22
 msgid "Google Developer Groups Lead"
@@ -265,8 +268,7 @@ msgstr "Google Developer Groups Lead"
 #: portfolio/templates/portfolio/events.html:24
 msgid ""
 "Communauté & <span\n"
-"                class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-400 to-cyan-300\">Interventions</span>"
+"                class=\"text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300\">Interventions</span>"
 msgstr ""
 "Community & <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
 "from-blue-400 to-cyan-300\">Speeches</span>"
@@ -332,8 +334,7 @@ msgstr "Available for new challenges"
 #: portfolio/templates/portfolio/index.html:26
 msgid ""
 "Hello, je suis <span\n"
-"                                class=\"text-transparent bg-clip-text bg-"
-"gradient-to-r from-blue-600 to-indigo-600\">Abdel\n"
+"                                class=\"text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600\">Abdel\n"
 "                                Aziz</span>"
 msgstr ""
 "Hello, I am <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
@@ -342,14 +343,12 @@ msgstr ""
 #: portfolio/templates/portfolio/index.html:33
 msgid ""
 "Consultant <span\n"
-"                                class=\"text-transparent bg-clip-text bg-"
-"gradient-to-r from-cyan-500 to-blue-500\">Google\n"
-"                                Workspace</span> <br class=\"hidden lg:block"
-"\" />& Transformateur Digital"
+"                                class=\"text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-500\">Google\n"
+"                                Workspace</span> <br class=\"hidden lg:block\" />& Transformateur Digital"
 msgstr ""
-"Consultant <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"cyan-500 to-blue-500\">Google Workspace</span> <br class=\"hidden lg:block"
-"\" />& Digital Transformer"
+"Consultant <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
+"from-cyan-500 to-blue-500\">Google Workspace</span> <br class=\"hidden "
+"lg:block\" />& Digital Transformer"
 
 #: portfolio/templates/portfolio/index.html:40
 msgid ""
@@ -380,8 +379,8 @@ msgstr ""
 #: portfolio/templates/portfolio/index.html:128
 msgid ""
 "Ingénieur Google Workspace certifié et Software Developer (Google Apps "
-"Script, Python, Javascript), je transforme les défis techniques complexes en "
-"processus fluides."
+"Script, Python, Javascript), je transforme les défis techniques complexes en"
+" processus fluides."
 msgstr ""
 "Certified Google Workspace Engineer and Software Developer (Google Apps "
 "Script, Python, Javascript), I transform complex technical challenges into "
@@ -393,8 +392,8 @@ msgid ""
 "speaker et créateur de contenu. Ce double profil me permet de résoudre des "
 "problèmes techniques tout en inspirant et en formant les équipes."
 msgstr ""
-"Beyond coding, I am a committed community leader (GDG Yaoundé Lead), speaker "
-"and content creator. This double profile allows me to solve technical "
+"Beyond coding, I am a committed community leader (GDG Yaoundé Lead), speaker"
+" and content creator. This double profile allows me to solve technical "
 "problems while inspiring and training teams."
 
 #: portfolio/templates/portfolio/index.html:137
@@ -452,13 +451,13 @@ msgstr "Leadership & Community"
 
 #: portfolio/templates/portfolio/index.html:391
 msgid ""
-"Je crois fermement que le savoir grandit quand il est partagé. Je m'investis "
-"pour dynamiser l'écosystème technologique et accompagner la prochaine "
+"Je crois fermement que le savoir grandit quand il est partagé. Je m'investis"
+" pour dynamiser l'écosystème technologique et accompagner la prochaine "
 "génération de développeurs."
 msgstr ""
 "I firmly believe that knowledge grows when it is shared. I invest myself in "
-"dynamizing the technological ecosystem and supporting the next generation of "
-"developers."
+"dynamizing the technological ecosystem and supporting the next generation of"
+" developers."
 
 #: portfolio/templates/portfolio/index.html:400
 msgid "Lead GDG Yaoundé (2023 - Présent)"
@@ -533,8 +532,8 @@ msgid ""
 "Que ce soit pour une migration complexe, de l'automatisation sur mesure ou "
 "une intervention en tant que speaker, discutons de votre projet."
 msgstr ""
-"Whether for a complex migration, custom automation or a speaking engagement, "
-"let's discuss your project."
+"Whether for a complex migration, custom automation or a speaking engagement,"
+" let's discuss your project."
 
 #: portfolio/templates/portfolio/partials/footer.html:14
 msgid "Prendre un rendez-vous (30 min)"
@@ -617,17 +616,17 @@ msgstr ""
 #: portfolio/templates/portfolio/projects.html:14
 msgid ""
 "Projets & <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300\">Réalisations</"
-"span>"
+"blue-600 to-cyan-500 dark:from-blue-400 dark:to-"
+"cyan-300\">Réalisations</span>"
 msgstr ""
-"Projects & <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
-"blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300\">Achievements</"
-"span>"
+"Projects & <span class=\"text-transparent bg-clip-text bg-gradient-to-r "
+"from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-"
+"cyan-300\">Achievements</span>"
 
 #: portfolio/templates/portfolio/projects.html:17
 msgid ""
-"Une sélection de scripts d'automatisation, d'outils internes et de solutions "
-"conçues pour résoudre des problèmes concrets et optimiser la productivité."
+"Une sélection de scripts d'automatisation, d'outils internes et de solutions"
+" conçues pour résoudre des problèmes concrets et optimiser la productivité."
 msgstr ""
 "A selection of automation scripts, internal tools and solutions designed to "
 "solve concrete problems and optimize productivity."
@@ -667,8 +666,9 @@ msgstr ""
 
 #: portfolio/templates/portfolio/videos.html:7
 msgid ""
-"Accédez à mes guides vidéo sur l'automatisation Cloud, le développement Apps "
-"Script et l'utilisation de l'IA pour booster votre productivité au quotidien."
+"Accédez à mes guides vidéo sur l'automatisation Cloud, le développement Apps"
+" Script et l'utilisation de l'IA pour booster votre productivité au "
+"quotidien."
 msgstr ""
 "Access my video guides on Cloud automation, Apps Script development and "
 "using AI to boost your daily productivity."
@@ -676,8 +676,7 @@ msgstr ""
 #: portfolio/templates/portfolio/videos.html:27
 msgid ""
 "Vidéos & <span\n"
-"                    class=\"text-transparent bg-clip-text bg-gradient-to-r "
-"from-red-500 to-red-600 dark:from-red-400 dark:to-red-500\">Tutoriels</span>"
+"                    class=\"text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600 dark:from-red-400 dark:to-red-500\">Tutoriels</span>"
 msgstr ""
 "Videos & <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-"
 "red-500 to-red-600 dark:from-red-400 dark:to-red-500\">Tutorials</span>"
@@ -723,39 +722,47 @@ msgstr "Most popular"
 msgid "Aucune vidéo n'est listé pour le moment."
 msgstr "No video is listed at the moment."
 
-#: shortener/models.py:5
+#: portfolio/views.py:68
+msgid "Merci ! Votre message a été envoyé avec succès."
+msgstr "Thank you! Your message has been sent successfully."
+
+#: portfolio/views.py:74
+msgid "Une erreur est survenue. Veuillez vérifier les champs du formulaire."
+msgstr "An error occurred. Please check the form fields."
+
+#: shortener/models.py:6
 msgid "URL cible"
 msgstr "Target URL"
 
-#: shortener/models.py:5
+#: shortener/models.py:6
 msgid "Le lien d'origine vers lequel rediriger"
 msgstr "The original link to redirect to"
 
-#: shortener/models.py:6
+#: shortener/models.py:7
 msgid "Code court"
 msgstr "Short code"
 
-#: shortener/models.py:6
+#: shortener/models.py:7
 msgid "Le mot clé pour le raccourci, ex: 'spotify'"
 msgstr "The keyword for the shortcut, e.g., 'spotify'"
 
-#: shortener/models.py:7
+#: shortener/models.py:8
 msgid "Nombre de clics"
 msgstr "Number of clicks"
 
-#: shortener/models.py:8
+#: shortener/models.py:9
 msgid "Date de création"
 msgstr "Creation date"
 
-#: shortener/models.py:9
+#: shortener/models.py:10
 msgid "Actif"
 msgstr "Active"
 
-#: shortener/models.py:12
+#: shortener/models.py:13
 msgid "Lien raccourci"
 msgstr "Shortened link"
 
-#: shortener/models.py:13
+#: shortener/models.py:14
 msgid "Liens raccourcis"
 msgstr "Shortened links"
 
@@ -806,28 +813,3 @@ msgstr "Refresh page"
 #: templates/500.html:34
 msgid "Me signaler le bug"
 msgstr "Report bug"
-
-#~ msgid "Chargement du formulaire..."
-#~ msgstr "Loading form..."
-
-#~ msgid "Formulaire de contact Abdel Aziz Mfossa"
-#~ msgstr "Abdel Aziz Mfossa Contact Form"
-
-#~ msgid "Mes interventions, conférences et engagement tech communautaire."
-#~ msgstr "My interventions, conferences and tech community engagement."
-
-#~ msgid "Découvrez mes projets d'automatisation et solutions métiers."
-#~ msgstr "Discover my automation projects and business solutions."
-
-#~ msgid "Google Apps Script"
-#~ msgstr "Google Apps Script"
-
-#~ msgid ""
-#~ "Apprenez comment automatiser vos processus avec Google Workspace grâce à "
-#~ "mes tutoriels YouTube."
-#~ msgstr ""
-#~ "Learn how to automate your processes with Google Workspace through my "
-#~ "YouTube tutorials."
-
-#~ msgid "Tutoriels vidéo sur Google Workspace et l'automatisation."
-#~ msgstr "Video tutorials on Google Workspace and automation."

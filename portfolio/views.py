@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.contrib import messages
 from django.conf import settings
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from .forms import ContactForm
 from .notifications import notify_new_contact
 from .utils import get_client_ip
@@ -64,13 +65,13 @@ def contact(request):
                 reverse('admin:portfolio_contactmessage_change', args=[contact_msg.pk])
             )
             notify_new_contact(contact_msg, admin_url=admin_url)
-            messages.success(request, "Merci ! Votre message a été envoyé avec succès.")
+            messages.success(request, _("Merci ! Votre message a été envoyé avec succès."))
             return redirect('contact')
         else:
             if form.has_error('__all__', 'recaptcha'):
                 messages.error(request, form.non_field_errors()[0])
             else:
-                messages.error(request, "Une erreur est survenue. Veuillez vérifier les champs du formulaire.")
+                messages.error(request, _("Une erreur est survenue. Veuillez vérifier les champs du formulaire."))
     else:
         form = ContactForm()
         

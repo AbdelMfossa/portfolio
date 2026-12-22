@@ -139,6 +139,7 @@ La commande affiche le nombre d'objets importés par modèle. Elle s'exécute en
 ### 4.7 Basculer le site
 
 ```bash
+python manage.py compilemessages --ignore=venv
 python manage.py collectstatic --noinput
 sudo systemctl restart gunicorn_portfolio
 sudo systemctl status gunicorn_portfolio --no-pager
