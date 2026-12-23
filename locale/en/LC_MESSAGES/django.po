@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 15:41+0000\n"
+"POT-Creation-Date: 2026-12-23 09:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr ""
 "automation consultant. Discover my Cloud solutions, Apps Script scripts and "
 "tech projects."
 
-#: portfolio/templates/portfolio/base.html:99
+#: portfolio/templates/portfolio/base.html:89
 msgid ""
 "Ingénieur Google Workspace certifié, expert en automatisation de processus "
 "et Lead du GDG Yaoundé."
@@ -278,23 +278,39 @@ msgstr ""
 "My commitment to the African tech ecosystem. Discover my conferences, the "
 "events I organize with GDG Yaoundé and my mentoring actions."
 
-#: portfolio/templates/portfolio/events.html:91
+#: portfolio/templates/portfolio/events.html:40
+msgid "M'inviter comme speaker"
+msgstr "Invite me as a speaker"
+
+#: portfolio/templates/portfolio/events.html:51
+msgid "Communauté (1 000+ membres)"
+msgstr "Community (1,000+ members)"
+
+#: portfolio/templates/portfolio/events.html:62
+msgid "Profil développeur officiel"
+msgstr "Official developer profile"
+
+#: portfolio/templates/portfolio/events.html:73
+msgid "Badges & laboratoires Cloud"
+msgstr "Cloud badges & labs"
+
+#: portfolio/templates/portfolio/events.html:138
 msgid "Site officiel"
 msgstr "Official site"
 
-#: portfolio/templates/portfolio/events.html:98
+#: portfolio/templates/portfolio/events.html:145
 msgid "Voir les photos"
 msgstr "See photos"
 
-#: portfolio/templates/portfolio/events.html:105
+#: portfolio/templates/portfolio/events.html:152
 msgid "Post LinkedIn"
 msgstr "LinkedIn post"
 
-#: portfolio/templates/portfolio/events.html:112
+#: portfolio/templates/portfolio/events.html:159
 msgid "Replay vidéo"
 msgstr "Video replay"
 
-#: portfolio/templates/portfolio/events.html:120
+#: portfolio/templates/portfolio/events.html:167
 msgid "Aucun événement n'est listé pour le moment."
 msgstr "No events are listed for the moment."
 
@@ -520,9 +536,64 @@ msgstr "No certifications available at the moment."
 msgid "Voir toutes mes certifications sur Google Skills"
 msgstr "View all my certifications on Google Skills"
 
+#: portfolio/templates/portfolio/index.html:574
+msgid "Formation & Langues"
+msgstr "Education & Languages"
+
+#: portfolio/templates/portfolio/index.html:576
+msgid ""
+"Un socle académique solide en sécurité des systèmes d'information et "
+"informatique fondamentale, complété par une pratique professionnelle "
+"bilingue."
+msgstr ""
+"A strong academic foundation in information systems security and fundamental"
+" computer science, paired with bilingual professional fluency."
+
+#: portfolio/templates/portfolio/index.html:590
+msgid "Master en Sécurité des Systèmes d'Information"
+msgstr "Master's in Information Systems Security"
+
+#: portfolio/templates/portfolio/index.html:591
+#: portfolio/templates/portfolio/index.html:609
+#| msgid "Fondateur GDSC Université de Yaoundé I"
+msgid "Université de Yaoundé I"
+msgstr "University of Yaoundé I"
+
+#: portfolio/templates/portfolio/index.html:597
+msgid "Mémoire : Étude et implémentation des techniques de partage de secret."
+msgstr "Thesis: Study and implementation of secret sharing techniques."
+
+#: portfolio/templates/portfolio/index.html:608
+msgid "Licence en Informatique Fondamentale"
+msgstr "Bachelor's Degree in Fundamental Computer Science"
+
+#: portfolio/templates/portfolio/index.html:624
+msgid "Langues"
+msgstr "Languages"
+
+#: portfolio/templates/portfolio/index.html:630
+msgid "Français"
+msgstr "French"
+
+#: portfolio/templates/portfolio/index.html:631
+msgid "Langue maternelle"
+msgstr "Native"
+
+#: portfolio/templates/portfolio/index.html:640
+msgid "Anglais"
+msgstr "English"
+
+#: portfolio/templates/portfolio/index.html:641
+msgid "Courant (Pro)"
+msgstr "Fluent (Pro)"
+
+#: portfolio/templates/portfolio/index.html:647
+msgid ""
+"Environnement de travail international chez Tech Equity Cloud (Londres)."
+msgstr "International working environment at Tech Equity Cloud (London)."
+
 #: portfolio/templates/portfolio/legal.html:4
 #: portfolio/templates/portfolio/legal.html:6
-#| msgid "Mes Vidéos & Tutoriels | Abdel Aziz Mfossa"
 msgid "Mentions légales & Confidentialité | Abdel Aziz Mfossa"
 msgstr "Legal Notice & Privacy Policy | Abdel Aziz Mfossa"
 
@@ -566,7 +637,6 @@ msgstr ""
 "Google Workspace Engineer & Cloud Consultant, based in Yaoundé, Cameroon."
 
 #: portfolio/templates/portfolio/legal.html:37
-#| msgid "Remplir un formulaire de contact"
 msgid "2. Formulaire de contact"
 msgstr "2. Contact Form"
 
@@ -639,7 +709,6 @@ msgstr ""
 "through the form using the"
 
 #: portfolio/templates/portfolio/legal.html:75
-#| msgid "Message de contact"
 msgid "page de contact"
 msgstr "contact page"
 
@@ -731,7 +800,6 @@ msgid "Voir la démo"
 msgstr "View demo"
 
 #: portfolio/templates/portfolio/project_detail.html:104
-#| msgid "Voir l'article"
 msgid "Lire l'article associé"
 msgstr "Read related article"
 
@@ -740,7 +808,6 @@ msgid "Un projet similaire ? Discutons-en"
 msgstr "Have a similar project? Let's talk"
 
 #: portfolio/templates/portfolio/project_detail.html:119
-#| msgid "Voir mes projets"
 msgid "Autres projets"
 msgstr "Other projects"
 
@@ -791,7 +858,6 @@ msgid "Tous"
 msgstr "All"
 
 #: portfolio/templates/portfolio/projects.html:113
-#| msgid "Voir les photos"
 msgid "Voir les détails"
 msgstr "View details"
 

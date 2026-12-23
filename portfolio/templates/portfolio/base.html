@@ -40,8 +40,8 @@
     <!-- Tailwind CSS compilé statiquement (remplace le Play CDN pour de meilleures performances) -->
     <link rel="stylesheet" href="{% static 'portfolio/css/tailwind.css' %}">
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons (version figée 0.475.0 : évite les ruptures de @latest, qui a retiré les icônes de marques en v1+) -->
+    <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -81,7 +81,10 @@
         "https://x.com/AbdelMfossa",
         "https://medium.com/@abdelmfossa",
         "https://youtube.com/@AbdelMfossa",
-        "https://github.com/AbdelMfossa"
+        "https://github.com/AbdelMfossa",
+        "https://developers.google.com/profile/u/AbdelMfossa",
+        "https://www.cloudskillsboost.google/public_profiles/20549f83-a046-4e0c-81c6-4ba1b6092e22",
+        "https://sessionize.com/AbdelMfossa/"
       ],
       "description": "{% trans "Ingénieur Google Workspace certifié, expert en automatisation de processus et Lead du GDG Yaoundé." %}"
     }
