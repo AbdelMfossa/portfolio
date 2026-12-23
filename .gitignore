@@ -11,3 +11,5 @@ media/
 *.mo
 .vscode/
 .idea/
+*.sql
+*.sql.gz
